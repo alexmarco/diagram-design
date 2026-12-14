@@ -50,6 +50,7 @@ export const REQUIRED_ROLES = [
   'store',
   'table-row',
   'key-badge',
+  'foreign-key-badge',
   'relationship',
 ];
 

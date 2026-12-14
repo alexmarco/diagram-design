@@ -7,7 +7,7 @@ Use this guide for a process with choices: a pipeline, an approval, a triage, a 
 `<skill>` is the skill directory. Each step ends when its check passes.
 
 1. **Plan the flow.** Write down the start, the steps in order, every decision with its outcomes, the retry paths, the error paths and the end. Keep one process per diagram and one level of abstraction. Done when every step is a verb phrase, every decision is a question, and every decision has an outcome for each of its answers.
-2. **Lay out the grid** following [Layout](#layout). Done when every node has a fixed center before any arrow is drawn.
+2. **Lay out the grid** following [Layout](#layout) and [connection-first layout](#connection-first-layout). Done when the nodes and complete connector routes are fixed before annotations are placed.
 3. **Draw the file.** A throwaway script that writes fixed coordinates is fine; keep it outside the project. Templates are in [element-templates.md](element-templates.md).
 4. **Apply the design:** `node <skill>/scripts/restyle.js diagram.excalidraw`.
 5. **Validate:** `node <skill>/scripts/validate.js diagram.excalidraw`. Done when it prints `No problems found.`
@@ -22,8 +22,15 @@ All sizes are in pixels.
 - **Nodes:** steps are rectangles 230 × 64, rounded, font 18, role `primary`. The start is an ellipse 200 × 60, role `start`, labelled with the trigger ("Push to main"). The success end is an ellipse 200 × 60, role `end`. A decision is a diamond 260 × 120, role `decision`. A failure end is a rectangle 230 × 64, role `error`. Every node holds its label as a bound text with the same role: `containerId` is the node, the node lists the text in `boundElements`, `textAlign` is `center`, `verticalAlign` is `middle`, and the text is about `0.55 × font size` pixels wide per character and `1.25 × font size` high per line. Labels, the title and the subtitle are free texts with the roles named below.
 - **Rows:** 58 between one node and the next on the main column; arrows run straight between node edges.
 - **Side column:** its center sits at least 100 to the right of the main column's diamonds, so a branch arrow between a diamond and a side node is at least 100 long.
-- **Arrows:** flow arrows are `message-sync` (solid, filled head), start and end exactly on the node edge (the vertex of a diamond), with binding `gap` 0, and bind to both nodes. An arrow that bends uses `points` with one vertex per turn and no rounding. A retry path that goes back up is `message-return` (dashed grey) with a right-angle bend. A path that ends in a failure is `error-return` (dashed red).
+- **Arrows:** flow arrows are `message-sync` (solid, filled head), start and end exactly on the node edge (the vertex of a diamond), with binding `gap` 0, and bind to both nodes. Calculate endpoints and review the exported junctions using [connector geometry](json-schema.md#connector-geometry). An arrow that bends uses `points` with one vertex per turn and no rounding. A retry path that goes back up is `message-return` (dashed grey) with a right-angle bend. A path that ends in a failure is `error-return` (dashed red).
+- **Annotations:** use left-aligned free text (`textAlign: "left"`, role `body`) beside the step it explains, with one vertical `line` as its left border (role `body`, no arrowheads or bindings). Keep the background transparent and the other three sides open; the note is not a flow node or a closed box. Leave space between the border and the text, and keep the note clear of connectors.
 - **Draw order** (array order is z-order): arrows, then shapes, then all text.
+
+## Connection-first layout
+
+1. Route the complete flow with annotations absent, and reserve nearby space beside the relevant steps for their notes. Position nodes, branches, merges and retries so the connections are as direct as the flow allows.
+2. Keep each note beside the step it explains so readers can associate them without searching, and keep the routed points fixed. Relocate only a conflicting note into nearby free space, wrapping its text if needed. When editing, preserve unaffected note positions. Its explanatory role does not justify pushing a route into an outer gutter or adding turns.
+3. Review a render with annotation text and borders temporarily hidden. Justify each bend by a flow node, another connector, a branch, a merge or a retry. Simplify any detour whose only purpose is avoiding an annotation, relocate that note, then render again with annotations visible. Done when every route remains justified without its annotations and the notes are clear of those routes.
 
 ## Decisions
 
@@ -58,9 +65,11 @@ All sizes are in pixels.
 `validate.js` checks structure and overlaps; this list covers what it cannot see.
 
 - [ ] No clipped text: every label is fully inside its node and readable at the rendered size.
-- [ ] Arrows reach their targets: each starts and ends on a node edge with its head visible, and none crosses another arrow or a node.
+- [ ] Arrows reach their targets: inspect every new or changed tip at high zoom; it meets the outline without entering the fill, and a diamond attachment meets the selected vertex. No connector crosses another arrow or a node.
 - [ ] The main path is one straight column read top to bottom, and the side column holds only non-main branch steps, retry nodes, error nodes and early ends.
 - [ ] Start, end, decision and error nodes look different from steps and from each other, by shape and by color.
 - [ ] Dashed arrows are retry or error paths only; every other arrow is solid.
 - [ ] Every label sits beside its arrow with clear space around it, touching no node and no arrowhead.
 - [ ] Spacing is even: the same gap between rows, and the same distance between columns for every branch.
+- [ ] Annotations sit beside their corresponding steps, with left-aligned text and only a left border, clearly distinct from flow nodes, with no fill or enclosing box.
+- [ ] Hiding the annotations leaves only justified connector bends; no detour exists solely to avoid an annotation. Fix such a detour by simplifying the route and relocating the note.

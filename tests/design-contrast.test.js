@@ -48,6 +48,17 @@ test('the colored text roles on the canvas reach WCAG AA', () => {
   assert.deepEqual(failingRatios(pairs), []);
 });
 
+for (const profile of ['technical-minimal', 'infographic', 'blueprint', 'whiteboard']) {
+  test(`${profile} loads as an explicit design with readable text on its fills and canvas`, () => {
+    const explicitPath = fileURLToPath(new URL(`../skills/excalidraw-diagram/styles/${profile}/DESIGN.md`, import.meta.url));
+    const design = resolveDesign({ explicitPath });
+    const canvas = design.diagrams.viewBackgroundColor;
+    const canvasPairs = ['title', 'subtitle', 'body', 'text-on-light', 'relationship']
+      .map((name) => [name, design.components[name].textColor, canvas]);
+    assert.deepEqual(failingRatios([...textOnFillPairs(design), ...canvasPairs]), []);
+  });
+}
+
 for (const example of ['web-app-architecture', 'ci-cd-pipeline', 'concept-rag']) {
   test(`${example} override: report text on fill ratios`, () => {
     const explicitPath = fileURLToPath(new URL(`../examples/${example}/DESIGN.md`, import.meta.url));

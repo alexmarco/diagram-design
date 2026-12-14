@@ -72,3 +72,11 @@ Line and arrow `points` are `[x, y]` coordinates relative to the element's `x` a
 ```
 
 Use `startArrowhead` and `endArrowhead` to select the arrow direction and style. A rounded rectangle specifies `"roundness": { "type": 3, "value": 8 }`, where `value` is the corner radius; `null` keeps the corners sharp. `roughness` takes 0, 1 or 2.
+
+## Connector geometry
+
+For every new or changed connector, calculate its endpoints on the actual shape boundary, not just its bounding box. For an unrotated shape at `(x, y)` with size `(width, height)`, the four face centers of a rectangle and the four vertices of a diamond are `(x + width / 2, y)`, `(x + width, y + height / 2)`, `(x + width / 2, y + height)`, and `(x, y + height / 2)`. A diamond's bounding-box corners are outside the diamond. Ellipses meet their box only at those four face centers; an off-center attachment needs the ellipse boundary, not the box edge.
+
+An arrow's first and last point are local coordinates: add the arrow's `x` and `y` to obtain the absolute endpoints. Check them against the chosen source and target ports. For bent paths, align the first and last segments with those ports; derive `width` and `height` from the point extents, including negative coordinates. Bindings identify the nodes and list the arrow in both nodes' `boundElements`; `focus` and `gap` metadata alone do not prove that a drawn endpoint touches its target.
+
+Render and inspect each changed junction at high zoom as well as the publication size. Done when the tip meets the outline without entering the fill, leaving a visible gap, or missing the selected diamond vertex. If the export shifts a junction, correct the endpoint and its binding together and render again; a successful structural validation is not a visual endpoint check. When editing, preserve unrelated existing geometry and manual notes.
