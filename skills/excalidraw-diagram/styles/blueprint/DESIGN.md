@@ -59,7 +59,6 @@ components:
     backgroundColor: "{colors.blue-100}"
   message-async:
     strokeColor: "{colors.blue-800}"
-    strokeStyle: dashed
   message-return:
     strokeColor: "{colors.blue-800}"
 ---

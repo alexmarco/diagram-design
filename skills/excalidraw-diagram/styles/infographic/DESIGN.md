@@ -44,7 +44,6 @@ components:
     strokeStyle: solid
   message-async:
     strokeColor: "{colors.teal-700}"
-    strokeStyle: dashed
 ---
 
 # Infographic

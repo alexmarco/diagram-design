@@ -66,6 +66,33 @@ test('an explicit --design path wins over the project DESIGN.md', () => {
   assert.equal(participantFill(filePath, 'participant-api'), '#222222');
 });
 
+for (const profile of ['technical-minimal', 'infographic', 'blueprint', 'whiteboard']) {
+  test(`${profile} keeps async calls and state transitions solid and returns dashed`, () => {
+    const dir = workspace();
+    const designPath = fileURLToPath(new URL(`../skills/excalidraw-diagram/styles/${profile}/DESIGN.md`, import.meta.url));
+    const examples = [
+      { name: 'card-payment', strokes: { 'message-async': 'solid', 'message-return': 'dashed' } },
+      { name: 'order-lifecycle', strokes: { 'message-async': 'solid' } },
+    ];
+
+    for (const { name, strokes } of examples) {
+      const source = new URL(`../examples/${name}/${name}.excalidraw`, import.meta.url);
+      const path = writeFile(join(dir, `${name}.excalidraw`), readFileSync(source, 'utf8'));
+      const result = runCli([path, '--design', designPath], dir);
+      assert.equal(result.status, 0, result.stderr);
+
+      const { elements } = JSON.parse(readFileSync(path, 'utf8'));
+      for (const [role, expected] of Object.entries(strokes)) {
+        const arrows = elements.filter((element) => element.type === 'arrow' && element.customData?.role === role);
+        assert.ok(arrows.length > 0, `${name} has no ${role} arrows`);
+        for (const arrow of arrows) {
+          assert.equal(arrow.strokeStyle, expected, `${name} ${arrow.id} (${role})`);
+        }
+      }
+    }
+  });
+}
+
 test('running restyle twice gives the same file', () => {
   const dir = workspace();
   const filePath = generatedFile(dir);

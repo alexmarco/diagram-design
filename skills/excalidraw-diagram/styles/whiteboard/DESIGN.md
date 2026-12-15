@@ -42,7 +42,6 @@ components:
     backgroundColor: "{colors.paper}"
   message-async:
     strokeColor: "{colors.blue-600}"
-    strokeStyle: dashed
 ---
 
 # Whiteboard
