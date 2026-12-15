@@ -13,3 +13,4 @@ Each example is a folder with the diagram (`.excalidraw`), its PNG and SVG rende
 | [![Web application architecture](web-app-architecture/web-app-architecture.png)](web-app-architecture/) | [web-app-architecture](web-app-architecture/) | Architecture | Blueprint (full restyle) |
 | [![CI/CD pipeline](ci-cd-pipeline/ci-cd-pipeline.png)](ci-cd-pipeline/) | [ci-cd-pipeline](ci-cd-pipeline/) | Decision flow | Corporate grey (partial: colors and font) |
 | [![Web application architecture with icons](web-app-icons/web-app-icons.png)](web-app-icons/) | [web-app-icons](web-app-icons/) | Architecture with icons | Base |
+| [![Thumbnail service architecture with Lucide icons](thumbnail-service-lucide/thumbnail-service-lucide.png)](thumbnail-service-lucide/) | [thumbnail-service-lucide](thumbnail-service-lucide/) | Architecture with icons | Infographic |

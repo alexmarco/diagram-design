@@ -18,16 +18,16 @@ Use this guide for the tables of a database and how they relate: entities, field
 All sizes are in pixels.
 
 - **Header:** title at the top left (font size 30, role `title`), one line below it (16, role `body`, at y 84; the title is at y 36 and the first table starts at y 150) naming the source and how to read the diagram: "Illustrative model · PK primary key · FK foreign key · 1 = exactly one, N = many". A diagram with no real source says "Illustrative".
-- **Tables:** 280 wide, all the same width. Header 44 high, role `primary`, table name in font 22, role `text-on-dark`, centered, bound inside the header. One row per field, 36 high, role `table-row`, stacked with no gap. A shape of role `structure` with no fill, the size of the whole table, draws the outer border and is the shape relationships bind to.
-- **Fields:** the name at 60 from the left edge of the row (after the key column), font 18, role `text-on-light`; the type right-aligned, 14 from the right edge, font 16, role `body`. Order: primary key first, foreign keys next, then the rest.
+- **Tables:** 340 wide, all the same width. Header 44 high, role `primary`, table name in font 22, role `text-on-dark`, centered, bound inside the header. One row per field, 36 high, role `table-row`, stacked with no gap. A shape of role `structure` with no fill, the size of the whole table, draws the outer border and is the shape relationships bind to.
+- **Fields:** the name at 104 from the left edge of the row (after the two key-badge slots), font 18, role `text-on-light`; the type right-aligned, 14 from the right edge, font 16, role `body`. Order: primary key first, foreign keys next, then the rest.
 - **Grid:** put tables on a grid with the same number of fields in the tables of a row (so they share top and bottom edges), at least 240 apart horizontally and 140 vertically, so a relationship line is straight and has room for its verb and cardinalities. Keep the tables with the most relationships in the middle, and tables that relate to each other next to each other, so lines do not cross tables or each other. A loop of four tables is a square (2 × 2); a chain is a row.
 
 ## Keys
 
-- **Key badge:** a 36 × 22 rectangle with role `key-badge`, 12 from the left edge of the row, with the text `PK` or `FK` (font 14, role `key-badge`) bound inside.
-- **Primary key:** every table has one, in its first row, with a `PK` badge. Tables, join tables included, use a single-field key named `id`; no composite keys.
-- **Foreign key:** each field that points to another table's key has an `FK` badge and is named `<table singular>_id` (`customer_id`), so the reader finds its target without a line. A field is never both `PK` and `FK`.
-- Rows without a key leave the badge column empty so all names line up.
+- **Key badges:** separate 36 × 22 rectangles with bound text (font 14); each rectangle and its text share a role. The `PK` badge uses `key-badge`, 12 from the row's left edge; the `FK` badge uses `foreign-key-badge`, 54 from that edge. Both sit 7 below the row's top. The labels distinguish meaning even without color; `DESIGN.md` supplies the contrasting styles.
+- **Primary key:** preserve the source key names and fields, including composite keys. Put key fields first and give each participating field its own `PK` badge; state the composite tuple in a short note so separate fields cannot be mistaken for separate primary keys. Use a single `id` only when the source specifies it or an illustrative model needs a surrogate key.
+- **Foreign key:** preserve source names and targets. For an illustrative model, use `<table singular>_id` (`customer_id`) so its target is apparent. A field that is both primary and foreign key has two separate badges in the same row, not one combined `PK/FK` shape or text.
+- Leave unused badge slots empty so all field names line up.
 
 ## Relationships
 
@@ -70,11 +70,11 @@ Use this checklist instead of the two below, which cover the full view.
 ## Communication checklist
 
 - [ ] The title names the model and the line below says where it comes from, or says "Illustrative".
-- [ ] Every table has a `PK` badge on its first row and every field that points to another table has an `FK` badge.
+- [ ] Every source key is preserved: each primary-key field has a `PK` badge, each foreign-key field has a separate `FK` badge, and a composite key's tuple is explicit.
 - [ ] Every relationship shows a cardinality at both ends and a verb that reads correctly from the `1` side.
 - [ ] Each foreign key has a relationship line to the table it points to, and each line matches a foreign key.
 - [ ] The diagram shows five fields or fewer per table, only those that explain the relationships and the keys.
-- [ ] Only `key-badge` and the base roles carry color; no error or warning color.
+- [ ] Only `key-badge`, `foreign-key-badge` and the base roles carry color; no error or warning color.
 
 ## Visual checklist
 
@@ -84,6 +84,6 @@ Use this checklist instead of the two below, which cover the full view.
 - [ ] Relationship lines reach the edge of both tables, straight, with the crow foot visible at the many end.
 - [ ] No line crosses a table or another line.
 - [ ] Cardinality texts sit beside the line next to their table edge, not on the line and not on a table, and cannot be mistaken for the verb.
-- [ ] Names, types and badges line up in columns across all tables.
+- [ ] Names, types and badges line up in columns across all tables; dual-role fields have two distinct badges, never a merged tag.
 - [ ] Tables have the same width and rows the same height; tables in a row share their top edge.
 - [ ] Reading order works: the eye goes from the title to the most connected table, then along the relationships.

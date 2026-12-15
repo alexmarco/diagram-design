@@ -1,0 +1,1390 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "heading-rule",
+      "type": "line",
+      "x": 0,
+      "y": 164,
+      "width": 1040,
+      "height": 0,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 843,
+      "version": 1,
+      "versionNonce": 844,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "structure"
+      },
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1040,
+          0
+        ]
+      ],
+      "startBinding": null,
+      "endBinding": null,
+      "startArrowhead": null,
+      "endArrowhead": null,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "recovered-to-owner",
+      "type": "arrow",
+      "x": 238,
+      "y": 278,
+      "width": 0,
+      "height": 64,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1370,
+      "version": 1,
+      "versionNonce": 1371,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "message-sync"
+      },
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "startBinding": {
+        "elementId": "recovered",
+        "focus": 0,
+        "gap": 0
+      },
+      "endBinding": {
+        "elementId": "owner",
+        "focus": 0,
+        "gap": 0
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle",
+      "lastCommittedPoint": null,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "owner-to-drained",
+      "type": "arrow",
+      "x": 238,
+      "y": 440,
+      "width": 0,
+      "height": 76,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1401,
+      "version": 1,
+      "versionNonce": 1402,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "message-sync"
+      },
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          76
+        ]
+      ],
+      "startBinding": {
+        "elementId": "owner",
+        "focus": 0,
+        "gap": 0
+      },
+      "endBinding": {
+        "elementId": "drained",
+        "focus": 0,
+        "gap": 0
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle",
+      "lastCommittedPoint": null,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "drained-to-record",
+      "type": "arrow",
+      "x": 238,
+      "y": 664,
+      "width": 0,
+      "height": 81.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1432,
+      "version": 1,
+      "versionNonce": 1433,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "message-sync"
+      },
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          81.5
+        ]
+      ],
+      "startBinding": {
+        "elementId": "drained",
+        "focus": 0,
+        "gap": 0
+      },
+      "endBinding": {
+        "elementId": "record",
+        "focus": 0,
+        "gap": 0
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle",
+      "lastCommittedPoint": null,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "drained-to-open",
+      "type": "arrow",
+      "x": 456,
+      "y": 590,
+      "width": 139.5,
+      "height": 0,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1463,
+      "version": 1,
+      "versionNonce": 1464,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "message-sync"
+      },
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          139.5,
+          0
+        ]
+      ],
+      "startBinding": {
+        "elementId": "drained",
+        "focus": 0,
+        "gap": 0
+      },
+      "endBinding": {
+        "elementId": "open",
+        "focus": 0,
+        "gap": 0
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle",
+      "lastCommittedPoint": null,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "open-to-owner",
+      "type": "arrow",
+      "x": 800,
+      "y": 539,
+      "width": 350,
+      "height": 148,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1494,
+      "version": 1,
+      "versionNonce": 1495,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "message-return"
+      },
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -148
+        ],
+        [
+          -350,
+          -148
+        ]
+      ],
+      "startBinding": {
+        "elementId": "open",
+        "focus": 0,
+        "gap": 0
+      },
+      "endBinding": {
+        "elementId": "owner",
+        "focus": 0,
+        "gap": 0
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "lastCommittedPoint": null,
+      "strokeColor": "#3e5261",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "dashed",
+      "roughness": 0
+    },
+    {
+      "id": "record-to-followup",
+      "type": "arrow",
+      "x": 238,
+      "y": 842.5,
+      "width": 0,
+      "height": 61.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1525,
+      "version": 1,
+      "versionNonce": 1526,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "message-sync"
+      },
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          61.5
+        ]
+      ],
+      "startBinding": {
+        "elementId": "record",
+        "focus": 0,
+        "gap": 0
+      },
+      "endBinding": {
+        "elementId": "followup",
+        "focus": 0,
+        "gap": 0
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle",
+      "lastCommittedPoint": null,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "followup-to-closed",
+      "type": "arrow",
+      "x": 238,
+      "y": 1000,
+      "width": 0,
+      "height": 80.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1556,
+      "version": 1,
+      "versionNonce": 1557,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "message-sync"
+      },
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          80.5
+        ]
+      ],
+      "startBinding": {
+        "elementId": "followup",
+        "focus": 0,
+        "gap": 0
+      },
+      "endBinding": {
+        "elementId": "closed",
+        "focus": 0,
+        "gap": 0
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle",
+      "lastCommittedPoint": null,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "closed-to-review",
+      "type": "arrow",
+      "x": 238,
+      "y": 1155.5,
+      "width": 0,
+      "height": 82.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1587,
+      "version": 1,
+      "versionNonce": 1588,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "message-sync"
+      },
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          82.5
+        ]
+      ],
+      "startBinding": {
+        "elementId": "closed",
+        "focus": 0,
+        "gap": 0
+      },
+      "endBinding": {
+        "elementId": "review",
+        "focus": 0,
+        "gap": 0
+      },
+      "startArrowhead": null,
+      "endArrowhead": "triangle",
+      "lastCommittedPoint": null,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "recovered",
+      "type": "ellipse",
+      "x": 36,
+      "y": 202,
+      "width": 404,
+      "height": 76,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 874,
+      "version": 1,
+      "versionNonce": 875,
+      "isDeleted": false,
+      "groupIds": [
+        "g-recovered"
+      ],
+      "frameId": null,
+      "boundElements": [
+        {
+          "id": "recovered-label",
+          "type": "text"
+        },
+        {
+          "id": "recovered-to-owner",
+          "type": "arrow"
+        }
+      ],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "start"
+      },
+      "strokeColor": "#73320d",
+      "backgroundColor": "#f7efd9",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "owner",
+      "type": "rectangle",
+      "x": 26,
+      "y": 342,
+      "width": 424,
+      "height": 98,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 936,
+      "version": 1,
+      "versionNonce": 937,
+      "isDeleted": false,
+      "groupIds": [
+        "g-owner"
+      ],
+      "frameId": null,
+      "boundElements": [
+        {
+          "id": "owner-label",
+          "type": "text"
+        },
+        {
+          "id": "recovered-to-owner",
+          "type": "arrow"
+        },
+        {
+          "id": "owner-to-drained",
+          "type": "arrow"
+        },
+        {
+          "id": "open-to-owner",
+          "type": "arrow"
+        }
+      ],
+      "link": null,
+      "locked": false,
+      "roundness": {
+        "type": 3,
+        "value": 23
+      },
+      "customData": {
+        "role": "secondary"
+      },
+      "strokeColor": "#00605b",
+      "backgroundColor": "#c5f2e4",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "drained",
+      "type": "diamond",
+      "x": 20,
+      "y": 516,
+      "width": 436,
+      "height": 148,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 998,
+      "version": 1,
+      "versionNonce": 999,
+      "isDeleted": false,
+      "groupIds": [
+        "g-drained"
+      ],
+      "frameId": null,
+      "boundElements": [
+        {
+          "id": "drained-label",
+          "type": "text"
+        },
+        {
+          "id": "owner-to-drained",
+          "type": "arrow"
+        },
+        {
+          "id": "drained-to-record",
+          "type": "arrow"
+        },
+        {
+          "id": "drained-to-open",
+          "type": "arrow"
+        }
+      ],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "decision"
+      },
+      "strokeColor": "#73320d",
+      "backgroundColor": "#ffd489",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "open",
+      "type": "rectangle",
+      "x": 595.5,
+      "y": 539,
+      "width": 409,
+      "height": 102,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1060,
+      "version": 1,
+      "versionNonce": 1061,
+      "isDeleted": false,
+      "groupIds": [
+        "g-open"
+      ],
+      "frameId": null,
+      "boundElements": [
+        {
+          "id": "open-label",
+          "type": "text"
+        },
+        {
+          "id": "drained-to-open",
+          "type": "arrow"
+        },
+        {
+          "id": "open-to-owner",
+          "type": "arrow"
+        }
+      ],
+      "link": null,
+      "locked": false,
+      "roundness": {
+        "type": 3,
+        "value": 23
+      },
+      "customData": {
+        "role": "secondary"
+      },
+      "strokeColor": "#00605b",
+      "backgroundColor": "#c5f2e4",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "record",
+      "type": "rectangle",
+      "x": 26.5,
+      "y": 745.5,
+      "width": 423,
+      "height": 97,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1122,
+      "version": 1,
+      "versionNonce": 1123,
+      "isDeleted": false,
+      "groupIds": [
+        "g-record"
+      ],
+      "frameId": null,
+      "boundElements": [
+        {
+          "id": "record-label",
+          "type": "text"
+        },
+        {
+          "id": "drained-to-record",
+          "type": "arrow"
+        },
+        {
+          "id": "record-to-followup",
+          "type": "arrow"
+        }
+      ],
+      "link": null,
+      "locked": false,
+      "roundness": {
+        "type": 3,
+        "value": 23
+      },
+      "customData": {
+        "role": "secondary"
+      },
+      "strokeColor": "#00605b",
+      "backgroundColor": "#c5f2e4",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "followup",
+      "type": "rectangle",
+      "x": 26.5,
+      "y": 904,
+      "width": 423,
+      "height": 96,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1184,
+      "version": 1,
+      "versionNonce": 1185,
+      "isDeleted": false,
+      "groupIds": [
+        "g-followup"
+      ],
+      "frameId": null,
+      "boundElements": [
+        {
+          "id": "followup-label",
+          "type": "text"
+        },
+        {
+          "id": "record-to-followup",
+          "type": "arrow"
+        },
+        {
+          "id": "followup-to-closed",
+          "type": "arrow"
+        }
+      ],
+      "link": null,
+      "locked": false,
+      "roundness": {
+        "type": 3,
+        "value": 23
+      },
+      "customData": {
+        "role": "secondary"
+      },
+      "strokeColor": "#00605b",
+      "backgroundColor": "#c5f2e4",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "closed",
+      "type": "rectangle",
+      "x": 30,
+      "y": 1080.5,
+      "width": 416,
+      "height": 75,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1246,
+      "version": 1,
+      "versionNonce": 1247,
+      "isDeleted": false,
+      "groupIds": [
+        "g-closed"
+      ],
+      "frameId": null,
+      "boundElements": [
+        {
+          "id": "closed-label",
+          "type": "text"
+        },
+        {
+          "id": "followup-to-closed",
+          "type": "arrow"
+        },
+        {
+          "id": "closed-to-review",
+          "type": "arrow"
+        }
+      ],
+      "link": null,
+      "locked": false,
+      "roundness": {
+        "type": 3,
+        "value": 23
+      },
+      "customData": {
+        "role": "primary"
+      },
+      "strokeColor": "#102d39",
+      "backgroundColor": "#00605b",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "review",
+      "type": "ellipse",
+      "x": 26,
+      "y": 1238,
+      "width": 424,
+      "height": 96,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1308,
+      "version": 1,
+      "versionNonce": 1309,
+      "isDeleted": false,
+      "groupIds": [
+        "g-review"
+      ],
+      "frameId": null,
+      "boundElements": [
+        {
+          "id": "review-label",
+          "type": "text"
+        },
+        {
+          "id": "closed-to-review",
+          "type": "arrow"
+        }
+      ],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "end"
+      },
+      "strokeColor": "#075f40",
+      "backgroundColor": "#d6f5ba",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0
+    },
+    {
+      "id": "chapter",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 1040,
+      "height": 28.75,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 750,
+      "version": 1,
+      "versionNonce": 751,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "subtitle"
+      },
+      "text": "INCIDENT RESPONSE    /    04",
+      "originalText": "INCIDENT RESPONSE    /    04",
+      "fontSize": 23,
+      "lineHeight": 1.25,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": false,
+      "strokeColor": "#00605b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "x": 0,
+      "y": 45,
+      "width": 1040,
+      "height": 65,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 781,
+      "version": 1,
+      "versionNonce": 782,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "title"
+      },
+      "text": "Close and follow up",
+      "originalText": "Close and follow up",
+      "fontSize": 52,
+      "lineHeight": 1.25,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "x": 0,
+      "y": 119,
+      "width": 1040,
+      "height": 30,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 812,
+      "version": 1,
+      "versionNonce": 813,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "body"
+      },
+      "text": "Close the incident once recovery and follow-up are confirmed.",
+      "originalText": "Close the incident once recovery and follow-up are confirmed.",
+      "fontSize": 24,
+      "lineHeight": 1.25,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": false,
+      "strokeColor": "#3e5261",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "recovered-label",
+      "type": "text",
+      "x": 48,
+      "y": 224.375,
+      "width": 380,
+      "height": 31.25,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 905,
+      "version": 1,
+      "versionNonce": 906,
+      "isDeleted": false,
+      "groupIds": [
+        "g-recovered"
+      ],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "start"
+      },
+      "text": "Recovery verified",
+      "originalText": "Recovery verified",
+      "fontSize": 25,
+      "lineHeight": 1.25,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "recovered",
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "owner-label",
+      "type": "text",
+      "x": 38,
+      "y": 359.75,
+      "width": 400,
+      "height": 62.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 967,
+      "version": 1,
+      "versionNonce": 968,
+      "isDeleted": false,
+      "groupIds": [
+        "g-owner"
+      ],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "secondary"
+      },
+      "text": "Service owner checks\nqueued work and data repair",
+      "originalText": "Service owner checks\nqueued work and data repair",
+      "fontSize": 25,
+      "lineHeight": 1.25,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "owner",
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "drained-label",
+      "type": "text",
+      "x": 81.03999999999999,
+      "y": 558.75,
+      "width": 313.92,
+      "height": 62.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1029,
+      "version": 1,
+      "versionNonce": 1030,
+      "isDeleted": false,
+      "groupIds": [
+        "g-drained"
+      ],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "decision"
+      },
+      "text": "Queue drained and\nno repair pending?",
+      "originalText": "Queue drained and\nno repair pending?",
+      "fontSize": 25,
+      "lineHeight": 1.25,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "drained",
+      "autoResize": false,
+      "strokeColor": "#73320d",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "open-label",
+      "type": "text",
+      "x": 607.5,
+      "y": 558.75,
+      "width": 385,
+      "height": 62.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1091,
+      "version": 1,
+      "versionNonce": 1092,
+      "isDeleted": false,
+      "groupIds": [
+        "g-open"
+      ],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "secondary"
+      },
+      "text": "Keep incident open\nAssign outstanding work",
+      "originalText": "Keep incident open\nAssign outstanding work",
+      "fontSize": 25,
+      "lineHeight": 1.25,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "open",
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "record-label",
+      "type": "text",
+      "x": 38.5,
+      "y": 762.75,
+      "width": 399,
+      "height": 62.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1153,
+      "version": 1,
+      "versionNonce": 1154,
+      "isDeleted": false,
+      "groupIds": [
+        "g-record"
+      ],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "secondary"
+      },
+      "text": "Incident commander records\ncause and timeline",
+      "originalText": "Incident commander records\ncause and timeline",
+      "fontSize": 25,
+      "lineHeight": 1.25,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "record",
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "followup-label",
+      "type": "text",
+      "x": 38.5,
+      "y": 920.75,
+      "width": 399,
+      "height": 62.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1215,
+      "version": 1,
+      "versionNonce": 1216,
+      "isDeleted": false,
+      "groupIds": [
+        "g-followup"
+      ],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "secondary"
+      },
+      "text": "Assign an owner to\neach follow-up action",
+      "originalText": "Assign an owner to\neach follow-up action",
+      "fontSize": 25,
+      "lineHeight": 1.25,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "followup",
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "closed-label",
+      "type": "text",
+      "x": 42,
+      "y": 1102.375,
+      "width": 392,
+      "height": 31.25,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1277,
+      "version": 1,
+      "versionNonce": 1278,
+      "isDeleted": false,
+      "groupIds": [
+        "g-closed"
+      ],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "primary"
+      },
+      "text": "Close the incident",
+      "originalText": "Close the incident",
+      "fontSize": 25,
+      "lineHeight": 1.25,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "closed",
+      "autoResize": false,
+      "strokeColor": "#ffffff",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "review-label",
+      "type": "text",
+      "x": 38,
+      "y": 1254.75,
+      "width": 400,
+      "height": 62.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1339,
+      "version": 1,
+      "versionNonce": 1340,
+      "isDeleted": false,
+      "groupIds": [
+        "g-review"
+      ],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "end"
+      },
+      "text": "Schedule the review\nwithin 2 working days",
+      "originalText": "Schedule the review\nwithin 2 working days",
+      "fontSize": 25,
+      "lineHeight": 1.25,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "review",
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "drained-no",
+      "type": "text",
+      "x": 477,
+      "y": 551,
+      "width": 82,
+      "height": 27.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1618,
+      "version": 1,
+      "versionNonce": 1619,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "text-on-light"
+      },
+      "text": "No",
+      "originalText": "No",
+      "fontSize": 22,
+      "lineHeight": 1.25,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "drained-yes",
+      "type": "text",
+      "x": 256,
+      "y": 696,
+      "width": 82,
+      "height": 27.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1649,
+      "version": 1,
+      "versionNonce": 1650,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "text-on-light"
+      },
+      "text": "Yes",
+      "originalText": "Yes",
+      "fontSize": 22,
+      "lineHeight": 1.25,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    },
+    {
+      "id": "recheck-label",
+      "type": "text",
+      "x": 541,
+      "y": 355,
+      "width": 393,
+      "height": 27.5,
+      "angle": 0,
+      "opacity": 100,
+      "seed": 1680,
+      "version": 1,
+      "versionNonce": 1681,
+      "isDeleted": false,
+      "groupIds": [],
+      "frameId": null,
+      "boundElements": [],
+      "link": null,
+      "locked": false,
+      "roundness": null,
+      "customData": {
+        "role": "text-on-light"
+      },
+      "text": "Recheck when work is complete",
+      "originalText": "Recheck when work is complete",
+      "fontSize": 22,
+      "lineHeight": 1.25,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "autoResize": false,
+      "strokeColor": "#102d39",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2.5,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "fontFamily": 6
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#fffaf0",
+    "gridSize": null
+  },
+  "files": {}
+}

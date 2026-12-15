@@ -7,7 +7,7 @@ Use this guide when icons would help the reader of an architecture or concept di
 Icons are optional. Add them when each one answers a question the label alone does not: which technology is this, or what kind of component is this. A diagram that reads well from its labels stays without icons.
 
 - Put an icon on every component of the diagram, or on none; a mix reads as "the iconless ones are less important".
-- Icons mark components only. Arrows, zones, notes and titles stay without icons.
+- Icons mark components. An Infographic header may also use one emblem from the same family to introduce the subject. Arrows, zones and notes stay without icons.
 - One icon per component. The label always stays, because the icon alone is not read.
 
 ## Workflow
@@ -45,15 +45,15 @@ Icons are optional. Add them when each one answers a question the label alone do
 
 All sizes are in pixels.
 
-- **Tile:** a 48 × 48 rounded rectangle with the role `label-background` (white), inside the component box, 16 from its left edge and 12 from its top. The tile keeps every icon legible on any box color and on a dark canvas.
+- **Tile:** a 48 × 48 rounded rectangle inside the component box, 16 from its left edge and 12 from its top. The base `label-background` is white. When a profile uses a dark backing, embed generic icons with a light stroke, or give the tile a light fill through the diagram's design. Use a light tile for unmodified dark brand marks.
 - **Icon:** 32 × 32, centered on the tile (8 from each side).
 - **Component box:** 280 × 72, wider than the 220 of the plain architecture guide. The name and the descriptor stay centered in the box, so the name has at most 12 characters (20 px) and the descriptor at most 16 (15 px); shorter text avoids the tile.
 - **Texts:** as in the architecture guide, the name is at the box's top + 12 and the descriptor at its top + 41, both `BOX_W − 10` wide and starting 5 from the box's left edge. A longer name does not fit: shorten it and let the descriptor carry the detail.
 - **Group:** the box, its tile, its icon and its two texts share one `groupIds` entry.
 - **Order:** array order is z-order: zones, arrows, boxes, tiles, icons, then all texts.
 - **Zone labels:** a bent arrow that drops into the first column runs vertically through that column's center, 140 from the zone's left padding edge. Keep the labels of zones with such an arrow to 12 characters or fewer so the arrow does not cross them.
-- **Color:** Lucide draws with `currentColor`, which renders black unless you pass `color`. Pass the stroke color of the `structure` role from the resolved design (`resolveDesign().components.structure.strokeColor`), so the icons match the diagram. Simple Icons are black, which suits the white tile; do not pass `color` for them (`embedIcon` refuses it).
-- **Size:** every icon in the diagram has the same size.
+- **Color:** Lucide draws with `currentColor`, which renders black unless you pass `color`. Use the resolved `structure` stroke on the light tile. In Infographic cards, use a contrasting role such as `subtitle` on a light card or `text-on-dark` on a dark one. Simple Icons are black, which suits the white tile; do not pass `color` for them (`embedIcon` refuses it).
+- **Size:** use one size for icons in equivalent components. An Infographic header emblem or an icon in a smaller card may use its own size. Check its proportions and clearance at the intended reading width.
 
 ## Licences
 
@@ -77,7 +77,7 @@ All sizes are in pixels.
 - [ ] Every icon is visible and not clipped, with its true proportions, not stretched.
 - [ ] Each icon sits fully on its white tile, and the tile fully inside its box.
 - [ ] No label touches or crosses a tile.
-- [ ] All icons have the same size and the same position inside their boxes.
-- [ ] Lucide icons use the diagram's dark line color; brand marks keep their own shape and are not recolored.
+- [ ] Equivalent components use the same icon size and placement.
+- [ ] Lucide icons contrast with the surrounding fill. Brand marks retain their source appearance.
 - [ ] The icons are readable at the rendered size.
 - [ ] The diagram's own checklists still pass.
