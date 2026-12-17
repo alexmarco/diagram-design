@@ -14,7 +14,7 @@ function blobToBase64(blob) {
 
 /**
  * Runs inside the browser page. Returns the SVG markup and the PNG bytes (base64).
- * The PNG is scaled down when the diagram is wider than maxWidth CSS pixels.
+ * Both exports fit maxWidth CSS pixels. The PNG also uses the device scale.
  */
 export async function renderDiagram({ elements, appState, files }, { scale, maxWidth }) {
   const diagram = { elements, appState: appState ?? {}, files: files ?? {} };
@@ -26,12 +26,16 @@ export async function renderDiagram({ elements, appState, files }, { scale, maxW
     config: { padding: EXPORT_PADDING },
   });
   const diagramWidth = Number(svgElement.getAttribute("width"));
-  const pngScale = scale * Math.min(1, maxWidth / diagramWidth);
+  const fit = Math.min(1, maxWidth / diagramWidth);
+  if (fit < 1) {
+    svgElement.setAttribute("width", maxWidth);
+    svgElement.setAttribute("height", Number(svgElement.getAttribute("height")) * fit);
+  }
 
   const pngBlob = await exportScene({
     type: "png",
     data: diagram,
-    config: { padding: EXPORT_PADDING, scale: pngScale },
+    config: { padding: EXPORT_PADDING, scale: scale * fit },
   });
 
   return { svg: svgElement.outerHTML, pngBase64: await blobToBase64(pngBlob) };

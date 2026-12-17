@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveDesign } from '../skills/diagram-design/scripts/resolve_design.js';
+import { resolvePeleTheme } from '../skills/diagram-design/scripts/resolve_pele_theme.js';
+import { designProfiles } from './fixtures/design-profiles.js';
 
 const BASE_PATH = fileURLToPath(new URL('../skills/diagram-design/DESIGN.md', import.meta.url));
 const baseMarkdown = readFileSync(BASE_PATH, 'utf8');
@@ -129,13 +131,23 @@ function projectProfile(profile, extra = '') {
 }
 
 test('named profiles resolve like their explicit design files', () => {
-  for (const profile of ['technical-minimal', 'blueprint', 'infographic', 'whiteboard']) {
+  for (const profile of designProfiles) {
     const explicitPath = join(dirname(BASE_PATH), 'styles', profile, 'DESIGN.md');
     const design = projectProfile(profile);
     const direct = resolveDesign({ explicitPath });
     assert.deepEqual(design.components, direct.components);
     assert.equal(design.diagrams.viewBackgroundColor, direct.diagrams.viewBackgroundColor);
     assert.equal(design.diagrams.fontFamily, direct.diagrams.fontFamily);
+  }
+});
+
+test('all profiles distinguish eight Pele chart categories', () => {
+  for (const profile of designProfiles) {
+    const explicitPath = join(dirname(BASE_PATH), 'styles', profile, 'DESIGN.md');
+    const { palette } = resolvePeleTheme({ explicitPath });
+    const colors = Array.from({ length: 8 }, (_, i) => palette[`series-${i + 1}`]);
+    for (const color of colors) assert.match(color, /^#[0-9a-f]{6}$/i);
+    assert.equal(new Set(colors.map((color) => color.toLowerCase())).size, 8, profile);
   }
 });
 

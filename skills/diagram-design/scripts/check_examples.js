@@ -2,7 +2,9 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { join } from 'node:path';
 import { parse } from 'pele';
+import { readExcalidraw } from './read_excalidraw.js';
 import { resolveDesign } from './resolve_design.js';
+import { resolvePeleTheme } from './resolve_pele_theme.js';
 import { restyleDocument } from './restyle_excalidraw.js';
 import { validateDocument } from './validate_excalidraw.js';
 
@@ -30,15 +32,19 @@ function checkExample(exampleDir, name, index) {
   try {
     if (existsSync(mermaidPath)) {
       if (existsSync(diagramPath)) report('expected only one editable source');
-      resolveDesign({ projectDir: exampleDir, defaultProfile: 'technical-minimal' });
+      resolvePeleTheme({ projectDir: exampleDir });
       parse(readFileSync(mermaidPath, 'utf8'));
+      const svgPath = join(exampleDir, `${name}.svg`);
+      if (existsSync(svgPath) && !/^<svg\b[^>]*\sclass="pele[\s"]/.test(readFileSync(svgPath, 'utf8'))) {
+        report(`${name}.svg was not rendered by Pele`);
+      }
       return problems;
     }
     if (!existsSync(diagramPath)) {
       report(`missing ${name}.excalidraw or ${name}.mmd`);
       return problems;
     }
-    const document = JSON.parse(readFileSync(diagramPath, 'utf8'));
+    const document = readExcalidraw(diagramPath);
     const design = resolveDesign({ projectDir: exampleDir });
     for (const { id, message } of validateDocument(document, design)) report(`validator: ${id}: ${message}`);
     if (!isDeepStrictEqual(restyleDocument(document, design).document, document)) report('changes when restyled');

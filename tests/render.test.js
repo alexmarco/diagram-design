@@ -63,6 +63,8 @@ test('Pele exports an independent themed SVG and PNG without touching Mermaid so
   assert.match(svg, /pele-flowchart/);
   assert.match(svg, /Entrada/);
   assert.match(svg, /--pele-accent:\s*#345678/);
+  const series = [...svg.matchAll(/--pele-series-\d:\s*(#[\da-f]{6})/gi)].map((match) => match[1].toLowerCase());
+  assert.equal(new Set(series).size, 8);
   assert.doesNotMatch(svg, /example\.org/);
   const png = await readFile(join(outputDirectory, 'view.png'));
   assert.deepEqual(topLeftPixel(png), [9, 36, 66]);
@@ -77,6 +79,16 @@ test('Pele reports invalid Mermaid before exporting', requiresBrowser, async () 
   assert.equal(result.status, 1);
   assert.match(result.stderr, /syntax/i);
   await assert.rejects(readFile(join(outputDirectory, 'invalid.svg')), { code: 'ENOENT' });
+});
+
+test('Pele caps both exports when a state diagram cannot reflow to the requested width', requiresBrowser, async () => {
+  const source = await readFile(new URL('../examples/order-states/order-states.mmd', import.meta.url), 'utf8');
+  const input = join(outputDirectory, 'states.mmd');
+  await writeFile(input, source);
+  const result = spawnSync(process.execPath, [peleCli, input, '--width', '200'], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(await readFile(join(outputDirectory, 'states.svg'), 'utf8'), /^<svg\b[^>]*\bwidth="200"/);
+  assert.equal(pngWidth(await readFile(join(outputDirectory, 'states.png'))), 200);
 });
 
 test('renders a diagram to a PNG and an SVG at the requested output path', requiresBrowser, async () => {
@@ -137,12 +149,13 @@ test('the scale option multiplies the PNG width', requiresBrowser, async () => {
   assert.ok(Math.abs(widthAtTwo - 2 * widthAtOne) <= 1, `expected ~${2 * widthAtOne}, got ${widthAtTwo}`);
 });
 
-test('the width option caps the PNG width in CSS pixels', requiresBrowser, async () => {
+test('the Excalidraw width option caps both exports in CSS pixels', requiresBrowser, async () => {
   const uncappedPath = join(outputDirectory, 'uncapped.png');
   const cappedPath = join(outputDirectory, 'capped.png');
 
   await renderExcalidrawFile(sampleDiagram, { outputPath: uncappedPath, scale: 1, maxWidth: 1920 });
-  await renderExcalidrawFile(sampleDiagram, { outputPath: cappedPath, scale: 1, maxWidth: 200 });
+  const { svgPath } = await renderExcalidrawFile(sampleDiagram, { outputPath: cappedPath, scale: 1, maxWidth: 200 });
+  assert.match(await readFile(svgPath, 'utf8'), /^<svg\b[^>]*\bwidth="200"/);
 
   const cappedWidth = pngWidth(await readFile(cappedPath));
   assert.ok(Math.abs(cappedWidth - 200) <= 1, `expected ~200, got ${cappedWidth}`);
