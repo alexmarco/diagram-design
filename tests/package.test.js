@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const skillRoot = join(root, 'skills', 'excalidraw-diagram');
+const skillRoot = join(root, 'skills', 'diagram-design');
 const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const skillPackageJson = JSON.parse(readFileSync(join(skillRoot, 'package.json'), 'utf8'));
 
@@ -22,11 +22,11 @@ test('the skill package declares the runtime dependencies at exact versions', ()
   assert.equal(skillPackageJson.private, true);
   assert.equal(skillPackageJson.type, 'module');
   assert.equal(skillPackageJson.engines.node, '>=22.18');
-  assert.deepEqual(skillPackageJson.dependencies, { '@excalidraw/utils': '0.1.7', esbuild: '0.28.2', yaml: '2.9.1' });
+  assert.deepEqual(skillPackageJson.dependencies, { '@excalidraw/utils': '0.1.7', esbuild: '0.28.2', pele: '1.13.0', yaml: '2.9.1' });
 });
 
 test('the repository root takes the skill dependencies through a workspace instead of repeating them', () => {
-  assert.deepEqual(packageJson.workspaces, ['skills/excalidraw-diagram']);
+  assert.deepEqual(packageJson.workspaces, ['skills/diagram-design']);
   assert.equal(packageJson.dependencies, undefined);
 });
 

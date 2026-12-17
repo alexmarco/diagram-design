@@ -1,6 +1,6 @@
 # Agent Instructions
 
-This repository contains an agent skill that creates `.excalidraw` diagrams and the tooling around it. Read [`README.md`](README.md) for the purpose of the project and [`docs/adr/`](docs/adr/) for the recorded design decisions before changing behavior.
+This repository contains the `diagram-design` skill and its tools for Pele (`.mmd`) and Excalidraw (`.excalidraw`). Read [`README.md`](README.md) for the purpose of the project and [`docs/adr/`](docs/adr/) for the recorded design decisions before changing behavior.
 
 ## Commands
 

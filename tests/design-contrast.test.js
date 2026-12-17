@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
-import { resolveDesign } from '../skills/excalidraw-diagram/scripts/resolve_design.js';
+import { resolveDesign } from '../skills/diagram-design/scripts/resolve_design.js';
 
 const WCAG_AA_NORMAL_TEXT = 4.5;
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
@@ -50,7 +50,7 @@ test('the colored text roles on the canvas reach WCAG AA', () => {
 
 for (const profile of ['technical-minimal', 'infographic', 'blueprint', 'whiteboard']) {
   test(`${profile} loads as an explicit design with readable text on its fills and canvas`, () => {
-    const explicitPath = fileURLToPath(new URL(`../skills/excalidraw-diagram/styles/${profile}/DESIGN.md`, import.meta.url));
+    const explicitPath = fileURLToPath(new URL(`../skills/diagram-design/styles/${profile}/DESIGN.md`, import.meta.url));
     const design = resolveDesign({ explicitPath });
     const canvas = design.diagrams.viewBackgroundColor;
     const canvasPairs = ['title', 'subtitle', 'body', 'text-on-light', 'relationship']

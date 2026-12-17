@@ -7,7 +7,7 @@
     "node": ">=22.18"
   },
   "workspaces": [
-    "skills/excalidraw-diagram"
+    "skills/diagram-design"
   ],
   "scripts": {
     "test": "node --test"

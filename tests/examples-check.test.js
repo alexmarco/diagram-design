@@ -4,7 +4,7 @@ import { cpSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkExamples } from '../skills/excalidraw-diagram/scripts/check_examples.js';
+import { checkExamples } from '../skills/diagram-design/scripts/check_examples.js';
 
 const EXAMPLES_DIR = fileURLToPath(new URL('../examples', import.meta.url));
 const OAUTH_DIR = join(EXAMPLES_DIR, 'oauth-pkce');
@@ -37,6 +37,17 @@ test('the examples of the repository pass the check', () => {
 
 test('a complete example listed in the index has no problems', () => {
   assert.deepEqual(problemsOf(examplesWithOauth()), []);
+});
+
+test('a Pele example needs valid Mermaid and its own exports', () => {
+  const dir = examplesWithOauth();
+  const folder = join(dir, 'oauth-pkce');
+  rmSync(join(folder, 'oauth-pkce.excalidraw'));
+  const source = join(folder, 'oauth-pkce.mmd');
+  writeFileSync(source, 'flowchart LR\n A --> B');
+  assert.deepEqual(checkExamples(dir), []);
+  writeFileSync(source, 'flowchart LR\n A --> B[unclosed');
+  assert.match(problemsOf(dir).join('\n'), /could not be checked/);
 });
 
 test('an example without its PNG is reported', () => {

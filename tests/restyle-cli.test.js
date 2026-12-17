@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-const CLI_PATH = fileURLToPath(new URL('../skills/excalidraw-diagram/scripts/restyle.js', import.meta.url));
+const CLI_PATH = fileURLToPath(new URL('../skills/diagram-design/scripts/restyle.js', import.meta.url));
 const FIXTURE_PATH = fileURLToPath(new URL('./fixtures/sequence/login.excalidraw', import.meta.url));
 
 function workspace() {
@@ -69,7 +69,7 @@ test('an explicit --design path wins over the project DESIGN.md', () => {
 for (const profile of ['technical-minimal', 'infographic', 'blueprint', 'whiteboard']) {
   test(`${profile} keeps async calls and state transitions solid and returns dashed`, () => {
     const dir = workspace();
-    const designPath = fileURLToPath(new URL(`../skills/excalidraw-diagram/styles/${profile}/DESIGN.md`, import.meta.url));
+    const designPath = fileURLToPath(new URL(`../skills/diagram-design/styles/${profile}/DESIGN.md`, import.meta.url));
     const examples = [
       { name: 'card-payment', strokes: { 'message-async': 'solid', 'message-return': 'dashed' } },
       { name: 'order-lifecycle', strokes: { 'message-async': 'solid' } },

@@ -1,4 +1,4 @@
-# Designing publication-ready Excalidraw diagrams
+# Designing publication-ready diagrams
 
 This document records the agreed product direction. The [README](../README.md) describes the current tools, and the [glossary](../GLOSSARY.md) defines the terms used here. The numbered decisions describe the target experience. The final review weights remain open to evidence from visual comparisons.
 
@@ -8,7 +8,7 @@ This document records the agreed product direction. The [README](../README.md) d
 
 **02. Audience.** Adapt the vocabulary, examples, and depth to the reader. Assume a technical audience when the request and source give no other indication.
 
-**03. Editability.** Keep Excalidraw elements and connections editable. A hand-drawn appearance is one visual choice among several.
+**03. Editability.** Keep Excalidraw elements and connections editable. Keep Mermaid text as the source for Pele. A hand-drawn appearance is one visual choice among several.
 
 **04. Publication context.** Design for the actual viewing conditions. Default to technical documentation. A narrow article, a projected slide, and a zoomable canvas may need different compositions.
 
@@ -32,7 +32,7 @@ This document records the agreed product direction. The [README](../README.md) d
 
 **12. Scope of a style.** Define typography, palette, linework, shapes, spacing, proportions, icons, annotations, and composition principles. Show the direction with reference examples. Apply appearance mechanically where possible. Use composition guidance when creating or redesigning a diagram.
 
-**13. Candidate families.** Explore seven directions before choosing which to support.
+**13. Candidate families.** The original exploration covered seven directions. The bundled profiles are Technical Minimal, Blueprint, Infographic and Whiteboard.
 
 | Candidate         | What to investigate                                                              |
 | ----------------- | -------------------------------------------------------------------------------- |
@@ -103,7 +103,7 @@ For a new technical diagram, use Technical Minimal when the request specifies no
 
 ## How people use the skill
 
-**34. One entry point.** Keep one installable `excalidraw-diagram` skill. Load relevant guidance on composition, notation, style, review, and tooling as needed. Keep the agent responsible for drawing and the scripts responsible for mechanical work, as in [ADR 0003](adr/0003-agents-draw-sequence-diagrams-directly.md).
+**34. One entry point.** Keep one installable `diagram-design` skill. Load relevant guidance on composition, notation, style, review, and tooling as needed. Keep the agent responsible for drawing and the scripts responsible for mechanical work, as in [ADR 0003](adr/0003-agents-draw-sequence-diagrams-directly.md).
 
 **35. Intent determines what may change.** Work from the editable source. Preserve manual edits outside the requested change.
 
@@ -122,7 +122,7 @@ If a font change clips a label during a restyle, report the defect and propose a
 
 **37. Questions.** Inspect available sources first. Ask only when missing information would materially change the result, such as which of two deployments the diagram should describe.
 
-**38. Deliverables.** For creation and modification, provide editable `.excalidraw` sources and default to PNG and SVG exports. Respect explicit format requests. Include a custom `DESIGN.md` when requested or necessary to reproduce the identity. Deliver alternatives for exploration and keep temporary files out of the handoff.
+**38. Deliverables.** For creation and modification, provide one editable `.excalidraw` or `.mmd` source per view and default to PNG and SVG exports. See [ADR 0004](adr/0004-diagram-design.md) for engine selection. Respect explicit format requests. Include a custom `DESIGN.md` when requested or necessary to reproduce the identity. Deliver alternatives for exploration and keep temporary files out of the handoff.
 
 **39. Portability.** Favor local operation and existing tools. Require a demonstrated problem, comparison of alternatives, verifiable benefit, and prior approval before adding a dependency.
 

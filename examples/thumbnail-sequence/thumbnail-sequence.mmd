@@ -1,0 +1,21 @@
+---
+title: A thumbnail job from upload to completion
+---
+sequenceDiagram
+    participant App as Web app
+    participant API as Image API
+    participant Store as Store module
+    participant Worker
+    App->>API: Upload image
+    API->>Store: Save original
+    API->>Store: Enqueue job
+    API-->>App: Image ID · queued
+    Worker->>Store: Claim job
+    Worker->>Store: Load original
+    Worker->>Worker: Create thumbnail
+    Worker->>Store: Save thumbnail
+    Worker->>Store: Mark complete
+    App->>API: Read status
+    API->>Store: Get status
+    Store-->>API: Complete
+    API-->>App: Complete

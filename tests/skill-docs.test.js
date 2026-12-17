@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const skillDirectory = join(root, 'skills', 'excalidraw-diagram');
+const skillDirectory = join(root, 'skills', 'diagram-design');
 
 // Normalizes line endings so the assertions hold for CRLF working copies on Windows.
 const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
@@ -21,7 +21,7 @@ function localLinks(markdown) {
 test('SKILL.md is a short index: frontmatter plus under 80 non-empty lines', () => {
   const skill = readText(join(skillDirectory, 'SKILL.md'));
 
-  assert.match(skill, /^---\nname: excalidraw-diagram\ndescription: .+\n---\n/);
+  assert.match(skill, /^---\nname: diagram-design\ndescription: .+\n---\n/);
   assert.ok(lineCount(skill) < 80, `SKILL.md has ${lineCount(skill)} non-empty lines`);
 });
 
