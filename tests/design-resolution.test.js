@@ -4,9 +4,9 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveDesign } from '../skills/excalidraw-diagram/scripts/resolve_design.js';
+import { resolveDesign } from '../skills/diagram-design/scripts/resolve_design.js';
 
-const BASE_PATH = fileURLToPath(new URL('../skills/excalidraw-diagram/DESIGN.md', import.meta.url));
+const BASE_PATH = fileURLToPath(new URL('../skills/diagram-design/DESIGN.md', import.meta.url));
 const baseMarkdown = readFileSync(BASE_PATH, 'utf8');
 const baseDesign = resolveDesign({ basePath: BASE_PATH });
 
@@ -118,4 +118,44 @@ test('an explicit design path that does not exist fails', () => {
   const explicitPath = join(tempDirectory(), 'missing.md');
 
   assert.throws(() => resolveDesign({ explicitPath }), /missing\.md/);
+});
+
+function projectProfile(profile, extra = '') {
+  const projectDir = tempDirectory();
+  writeFile(join(projectDir, 'DESIGN.md'), [
+    extra, '## Diagrams', '', '```yaml', `profile: ${profile}`, '```', '',
+  ].join('\n').trimStart());
+  return resolveDesign({ projectDir });
+}
+
+test('named profiles resolve like their explicit design files', () => {
+  for (const profile of ['technical-minimal', 'blueprint', 'infographic', 'whiteboard']) {
+    const explicitPath = join(dirname(BASE_PATH), 'styles', profile, 'DESIGN.md');
+    const design = projectProfile(profile);
+    const direct = resolveDesign({ explicitPath });
+    assert.deepEqual(design.components, direct.components);
+    assert.equal(design.diagrams.viewBackgroundColor, direct.diagrams.viewBackgroundColor);
+    assert.equal(design.diagrams.fontFamily, direct.diagrams.fontFamily);
+  }
+});
+
+test('semantic overrides reach the profile and native roles', () => {
+  const design = projectProfile('technical-minimal', [
+    '---', 'colors:', '  accent: "#345678"', '  background: "#fbfbfb"', '  danger: "#aa0000"', '---',
+  ].join('\n'));
+  assert.equal(design.components.primary.backgroundColor, '#345678');
+  assert.equal(design.components.error.textColor, '#aa0000');
+  assert.equal(design.diagrams.viewBackgroundColor, '#fbfbfb');
+  assert.equal(design.components['label-background'].backgroundColor, '#fbfbfb');
+  assert.equal(design.diagrams.strokeWidth, 1.8);
+});
+
+test('profile selection is restricted to bundled designs', () => {
+  assert.throws(() => projectProfile('../other'), /unknown.*profile/i);
+});
+
+test('named fonts resolve to Excalidraw font IDs', () => {
+  const projectDir = tempDirectory();
+  writeFile(join(projectDir, 'DESIGN.md'), '## Diagrams\n```yaml\nfontFamily: sans-serif\n```\n');
+  assert.equal(resolveDesign({ projectDir }).diagrams.fontFamily, 2);
 });

@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REQUIRED_ROLES, resolveDesign } from '../skills/excalidraw-diagram/scripts/resolve_design.js';
-import { restyleDocument } from '../skills/excalidraw-diagram/scripts/restyle_excalidraw.js';
+import { REQUIRED_ROLES, resolveDesign } from '../skills/diagram-design/scripts/resolve_design.js';
+import { restyleDocument } from '../skills/diagram-design/scripts/restyle_excalidraw.js';
 
-const skillDirectory = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'excalidraw-diagram');
+const skillDirectory = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'diagram-design');
 const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const design = resolveDesign();
 

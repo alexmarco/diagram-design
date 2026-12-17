@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const skillDirectory = join(root, 'skills', 'excalidraw-diagram');
+const skillDirectory = join(root, 'skills', 'diagram-design');
 const examplesDirectory = join(root, 'examples');
 const NOT_GUIDES = ['README.md', 'element-templates.md', 'json-schema.md'];
 
@@ -64,7 +64,22 @@ test('every example folder is in the README gallery with its image, type and sty
     assert.ok(row, `the README gallery does not list ${name}`);
     assert.ok(row[0].includes(`examples/${name}/${name}.png`), `${name}: the gallery row has no image`);
     const indexRow = rowWithExample(index, `[${name}](${name}/)`);
-    assert.deepEqual(row.slice(2), indexRow.slice(2), `${name}: the gallery type or style differs from the index`);
+    assert.deepEqual(row.slice(2, 4), indexRow.slice(2, 4), `${name}: the gallery type or style differs from the index`);
+    const pele = existsSync(join(examplesDirectory, name, `${name}.mmd`));
+    for (const [cells, prefix] of [[row, 'examples/'], [indexRow, '']]) {
+      const base = `${prefix}${name}/${name}`;
+      assert.equal(cells[4], pele ? `[Pele](${base}.mmd)` : `[Excalidraw](${base}.excalidraw)`);
+      assert.equal(cells[5], `[SVG](${base}.svg)`);
+    }
+  }
+});
+
+test('both galleries link to existing local files', () => {
+  for (const directory of [root, examplesDirectory]) {
+    const markdown = readText(join(directory, 'README.md'));
+    for (const [, target] of markdown.matchAll(/\]\((?!https?:|#)([^)#]+)\)/g)) {
+      assert.ok(existsSync(join(directory, target)), `Broken link to ${target}`);
+    }
   }
 });
 
@@ -91,7 +106,7 @@ test('the README names the base style, the complete overrides and the partial ov
 
 test('SKILL.md makes the example optional, mentions --design in the steps and describes the merge', () => {
   const skill = readText(join(skillDirectory, 'SKILL.md'));
-  const workflow = skill.slice(skill.search(/^## Workflow$/m), skill.search(/^## Diagram types$/m));
+  const workflow = skill.slice(skill.search(/^## Excalidraw$/m), skill.search(/^## Diagram types$/m));
 
   assert.doesNotMatch(workflow, /Done when you have read the whole guide and opened its example/);
   assert.match(workflow, /example[^\n]*optional|optional[^\n]*example/i);

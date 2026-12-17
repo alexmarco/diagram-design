@@ -1,0 +1,27 @@
+---
+title: Library loans · one return date per copy
+---
+erDiagram
+    MEMBER ||--o{ LOAN : borrows
+    LOAN ||--|{ LOAN_COPY : contains
+    COPY ||--o{ LOAN_COPY : appears_in
+    MEMBER {
+        int member_id PK
+        string name
+        string email UK
+    }
+    LOAN {
+        int loan_id PK
+        int member_id FK
+        timestamp opened_at
+    }
+    LOAN_COPY {
+        int loan_id PK, FK
+        int copy_id PK, FK
+        timestamp returned_at "nullable"
+    }
+    COPY {
+        int copy_id PK
+        string barcode UK
+        string title
+    }

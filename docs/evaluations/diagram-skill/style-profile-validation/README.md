@@ -22,7 +22,7 @@ The [Lucide architecture example](../../../../examples/thumbnail-service-lucide/
 Run these commands from the repository root in PowerShell.
 
 ```powershell
-$skill = 'skills/excalidraw-diagram'
+$skill = 'skills/diagram-design'
 $cases = 'docs/evaluations/diagram-skill/style-profile-validation'
 node "$skill/scripts/validate.js" "$cases/library/library.excalidraw" --design "$skill/styles/technical-minimal/DESIGN.md"
 Get-ChildItem -LiteralPath "$cases/incident" -Filter '*.excalidraw' -File | ForEach-Object {

@@ -18,7 +18,7 @@ The comparison uses the same library data model and the same diagnosis and mitig
 To reproduce the check from PowerShell, use the same design for styling and validation.
 
 ```powershell
-$skill = 'skills/excalidraw-diagram'
+$skill = 'skills/diagram-design'
 $case = 'docs/evaluations/diagram-skill/style-profile-validation/second-delivery/blueprint/library.excalidraw'
 $design = "$skill/styles/blueprint/DESIGN.md"
 node "$skill/scripts/validate.js" $case --design $design

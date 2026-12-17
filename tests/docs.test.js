@@ -34,7 +34,7 @@ test('README.md documents the install with npx skills add and the first-run depe
   const readme = readRepoFile('README.md').replace(/\r\n/g, '\n');
   const installSection = readme.slice(readme.indexOf('## Install the skill'), readme.indexOf('## Install the skill manually'));
 
-  assert.match(installSection, /npx skills add alexmarco\/excalidraw-design-diagrams --skill excalidraw-diagram/);
+  assert.match(installSection, /npx skills add alexmarco\/excalidraw-design-diagrams --skill diagram-design/);
   assert.match(installSection, / -g\b/);
   assert.match(installSection, /--copy/);
   assert.match(installSection, /npm install --omit=dev/);
@@ -50,7 +50,7 @@ test('the manual install copies the skill folder and installs its dependencies t
 });
 
 test('SKILL.md documents the first-run dependency install in one place', () => {
-  const skill = readRepoFile('skills/excalidraw-diagram/SKILL.md');
+  const skill = readRepoFile('skills/diagram-design/SKILL.md');
 
   assert.match(skill, /npm install --omit=dev/);
 });

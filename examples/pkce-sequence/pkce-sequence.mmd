@@ -1,0 +1,17 @@
+---
+title: OAuth 2.0 with PKCE · approval path
+---
+sequenceDiagram
+    participant App as Client app
+    participant Browser
+    participant Server as Authorization server
+    App->>App: Generate verifier, challenge and state
+    App->>Browser: Open authorization URL
+    Browser->>Server: Send challenge and state
+    Note over Browser,Server: User signs in and approves access
+    Server-->>Browser: Redirect with code and state
+    Browser-->>App: Deliver callback
+    App->>App: Check state
+    App->>Server: Exchange code and verifier
+    Server->>Server: Verify challenge
+    Server-->>App: Access token
