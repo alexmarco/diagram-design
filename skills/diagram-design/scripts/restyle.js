@@ -1,36 +1,17 @@
 #!/usr/bin/env node
 
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { parseArgs } from 'node:util';
+import { writeFileSync } from 'node:fs';
 import { exitIfDependenciesMissing } from './check_dependencies.js';
 import { restyleDocument } from './restyle_excalidraw.js';
 
 exitIfDependenciesMissing();
-const { resolveDesign } = await import('./resolve_design.js');
+const { loadSceneCommand, UsageError } = await import('./load_scene_command.js');
 
 const USAGE = 'Usage: node restyle.js <file.excalidraw> [--design <DESIGN.md>]';
 
-class UsageError extends Error {}
-
-function parseCommandLine(args) {
-  const { values, positionals } = parseArgs({
-    args,
-    allowPositionals: true,
-    options: {
-      design: { type: 'string' },
-    },
-  });
-  if (positionals.length !== 1) {
-    throw new UsageError();
-  }
-  return { filePath: resolve(positionals[0]), designPath: values.design };
-}
-
 function restyle(args) {
-  const { filePath, designPath } = parseCommandLine(args);
-  const design = resolveDesign({ explicitPath: designPath && resolve(designPath), projectDir: dirname(filePath) });
-  const { document, unstyledIds } = restyleDocument(JSON.parse(readFileSync(filePath, 'utf8')), design);
+  const { filePath, document: source, design } = loadSceneCommand(args);
+  const { document, unstyledIds } = restyleDocument(source, design);
   writeFileSync(filePath, `${JSON.stringify(document, null, 2)}\n`);
 
   console.log(`Restyled ${document.elements.length - unstyledIds.length} elements.`);

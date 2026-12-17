@@ -29,9 +29,9 @@ Follow [Mermaid authoring](references/pele/authoring.md). Write the editable `.m
 Write the geometry and roles directly. Scripts apply the design, check the file and render it for review. Use the guides below for notation and proven arrangements. Treat their example grids, sizes and note counts as starting points when composing a new view.
 
 1. Pick the diagram type below and read its full guide. [Choose a design](#choosing-a-design) before drawing. Opening the guide's example is optional, for reference.
-2. Draw the file following the guide. For new or changed connections, read [connector geometry](references/json-schema.md#connector-geometry). Done when every element has a `customData.role`.
-3. Apply the design: `node <skill>/scripts/restyle.js diagram.excalidraw` (add `--design path/to/DESIGN.md` for a style outside the project). It sets colors, fonts, roughness and corner radius from each element's role and keeps geometry and text. It also sets the canvas background from the design.
-4. Validate: `node <skill>/scripts/validate.js diagram.excalidraw` (with the same `--design` if you used it). Done when it prints `No problems found.`
+2. Draw or edit the file following the guide. For new or changed connections, read [connector geometry](references/json-schema.md#connector-geometry). Give new elements a `customData.role`.
+3. For a new scene or a requested whole-scene restyle, run `node <skill>/scripts/restyle.js diagram.excalidraw` (add `--design path/to/DESIGN.md` for a style outside the project). It sets colors, fonts, roughness and corner radius by role and applies the canvas background. During a targeted edit, style only the affected elements using peers of the same role as a reference. Check that unrelated elements and canvas settings still match the original.
+4. Validate: `node <skill>/scripts/validate.js diagram.excalidraw` (with the same `--design` if you used it). Fix problems introduced by the change and report unrelated pre-existing issues separately.
 5. Render: `node <skill>/references/render_excalidraw.js diagram.excalidraw` writes a PNG and an SVG beside the file. Check the PNG against the guide and the shared review below. If rendering fails, see [references/README.md](references/README.md).
 
 The `.excalidraw` file is the source of truth: later changes are edits to it. After changing `DESIGN.md`, run steps 3 to 5 again.

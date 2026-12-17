@@ -144,6 +144,16 @@ test('a note covering an arrow or a text is reported, its own text is not', () =
   assert.equal(messages([note, text('why-line-0', 'note', 114, 111, 120, 19)]).length, 0);
 });
 
+test('a note in the empty corner of an arrow route is clear of the arrow', () => {
+  const arrow = {
+    ...line('route', 'message-sync', 0, 0, 100, 100),
+    type: 'arrow', points: [[0, 0], [100, 0], [100, 100]],
+  };
+  const note = shape('why', 'note', 20, 60, 30, 20);
+  assert.deepEqual(messages([note, arrow]), []);
+  assert.match(messages([{ ...note, x: 90 }, arrow]).join('\n'), /why: covers arrow route/);
+});
+
 test('the frame tag and frame texts may sit in the frame corner', () => {
   const frame = shape('alt', 'frame', 100, 100, 300, 200);
 

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { designProfiles } from './fixtures/design-profiles.js';
 const CLI_PATH = fileURLToPath(new URL('../skills/diagram-design/scripts/restyle.js', import.meta.url));
 const FIXTURE_PATH = fileURLToPath(new URL('./fixtures/sequence/login.excalidraw', import.meta.url));
 
@@ -66,7 +67,7 @@ test('an explicit --design path wins over the project DESIGN.md', () => {
   assert.equal(participantFill(filePath, 'participant-api'), '#222222');
 });
 
-for (const profile of ['technical-minimal', 'infographic', 'blueprint', 'whiteboard']) {
+for (const profile of designProfiles) {
   test(`${profile} keeps async calls and state transitions solid and returns dashed`, () => {
     const dir = workspace();
     const designPath = fileURLToPath(new URL(`../skills/diagram-design/styles/${profile}/DESIGN.md`, import.meta.url));
@@ -126,6 +127,16 @@ test('a missing file exits with an error and writes nothing', () => {
 
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Error: .*missing\.excalidraw/);
+});
+
+test('rejects another JSON format before modifying it', () => {
+  const dir = workspace();
+  const source = '{"type":"other","elements":[]}';
+  const path = writeFile(join(dir, 'other.json'), source);
+  const result = runCli([path], dir);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Invalid Excalidraw file/);
+  assert.equal(readFileSync(path, 'utf8'), source);
 });
 
 test('running without a file exits with a usage message', () => {

@@ -40,14 +40,16 @@ test('a complete example listed in the index has no problems', () => {
 });
 
 test('a Pele example needs valid Mermaid and its own exports', () => {
-  const dir = examplesWithOauth();
-  const folder = join(dir, 'oauth-pkce');
-  rmSync(join(folder, 'oauth-pkce.excalidraw'));
-  const source = join(folder, 'oauth-pkce.mmd');
-  writeFileSync(source, 'flowchart LR\n A --> B');
+  const dir = mkdtempSync(join(tmpdir(), 'examples-check-'));
+  const folder = join(dir, 'order-states');
+  cpSync(join(EXAMPLES_DIR, 'order-states'), folder, { recursive: true });
+  writeFileSync(join(dir, 'README.md'), '[order-states](order-states/)');
   assert.deepEqual(checkExamples(dir), []);
-  writeFileSync(source, 'flowchart LR\n A --> B[unclosed');
-  assert.match(problemsOf(dir).join('\n'), /could not be checked/);
+  cpSync(join(OAUTH_DIR, 'oauth-pkce.svg'), join(folder, 'order-states.svg'));
+  assert.deepEqual(checkExamples(dir), ['order-states: order-states.svg was not rendered by Pele']);
+  writeFileSync(join(folder, 'order-states.mmd'), 'flowchart LR\n A --> B[unclosed');
+  const problems = problemsOf(dir);
+  assert.ok(problems.some((problem) => problem.startsWith('order-states: could not be checked')));
 });
 
 test('an example without its PNG is reported', () => {

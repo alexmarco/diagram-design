@@ -28,7 +28,7 @@ Write plain Mermaid in a `.mmd` file. This command renders locally with Pele 1.1
 node <skill>/scripts/render_pele.js examples/thumbnail-sequence/thumbnail-sequence.mmd --width 760
 ```
 
-Use `--design path/to/DESIGN.md` to choose another design. The default width is 760 px. Pele can reflow when width or font changes. The SVG carries its palette and background. Embed the export for a consistent look across Markdown hosts. Links and external images are disabled. See [Mermaid authoring](skills/diagram-design/references/pele/authoring.md).
+Use `--design path/to/DESIGN.md` to choose another design. The default maximum width for both exports is 760 px. Pele can reflow when width or font changes. The SVG carries its palette and background. Embed the export for a consistent look across Markdown hosts. Links and external images are disabled. See [Mermaid authoring](skills/diagram-design/references/pele/authoring.md).
 
 ### Excalidraw
 

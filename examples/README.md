@@ -42,4 +42,4 @@ Compare the same incident response decision in [Technical Minimal](../docs/evalu
 | [![CI/CD pipeline](ci-cd-pipeline/ci-cd-pipeline.png)](ci-cd-pipeline/) | [ci-cd-pipeline](ci-cd-pipeline/) | Decision flow | Corporate grey (partial: colors and font) | [Excalidraw](ci-cd-pipeline/ci-cd-pipeline.excalidraw) | [SVG](ci-cd-pipeline/ci-cd-pipeline.svg) |
 | [![Web application architecture with icons](web-app-icons/web-app-icons.png)](web-app-icons/) | [web-app-icons](web-app-icons/) | Architecture with icons | Base | [Excalidraw](web-app-icons/web-app-icons.excalidraw) | [SVG](web-app-icons/web-app-icons.svg) |
 
-The automated check (`npm test`) verifies that examples are indexed and both exports exist. It parses Mermaid sources, validates Excalidraw scenes and checks that reapplying their designs changes nothing.
+The automated check (`npm test`) verifies that examples are indexed and both exports exist. It parses Mermaid sources and checks that their SVGs come from Pele. It validates Excalidraw scenes and checks that reapplying their designs changes nothing.

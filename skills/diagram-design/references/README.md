@@ -29,7 +29,7 @@ The PNG and the SVG are written beside the input by default. Optional arguments:
 ```text
 --output, -o <path>   PNG destination; the SVG takes the same base name with a .svg extension
 --scale, -s <number>  Device scale factor for the PNG (default: 2)
---width, -w <number>  Maximum PNG width in CSS pixels; wider diagrams are scaled down to fit (default: 1920)
+--width, -w <number>  Maximum SVG and PNG width in CSS pixels (default: 1920)
 ```
 
 The PNG is for visual review; the SVG is for documentation and the web.

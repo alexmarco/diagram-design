@@ -40,3 +40,11 @@ test('a missing file argument prints the usage', () => {
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Usage: node validate\.js <file\.excalidraw>/);
 });
+
+test('rejects JSON without an Excalidraw scene', () => {
+  const path = join(mkdtempSync(join(tmpdir(), 'validate-cli-')), 'other.json');
+  writeFileSync(path, '{}');
+  const result = runCli(path);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Invalid Excalidraw file/);
+});

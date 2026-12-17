@@ -101,7 +101,7 @@ function layoutProblems(elements, design) {
   for (const note of withRole('note').filter((element) => element.type === 'rectangle')) {
     const noteBox = boundsOf(note);
     for (const arrow of elements.filter((element) => element.type === 'arrow')) {
-      if (intersects(noteBox, boundsOf(arrow))) report(note.id, `covers arrow ${arrow.id}`);
+      if (arrowCrossesBox(arrow, noteBox)) report(note.id, `covers arrow ${arrow.id}`);
     }
     for (const covered of texts.filter((element) => element.customData?.role !== 'note')) {
       if (intersects(noteBox, boundsOf(covered))) report(note.id, `covers text ${covered.id}`);
@@ -136,6 +136,37 @@ function boundsOf(element) {
     return { left: Math.min(...xs), top: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys) };
   }
   return { left: element.x, top: element.y, right: element.x + element.width, bottom: element.y + element.height };
+}
+
+function arrowCrossesBox(arrow, box) {
+  const points = arrow.points ?? [];
+  return points.some(([x, y], index) => {
+    if (index === 0) return false;
+    const [previousX, previousY] = points[index - 1];
+    return segmentCrossesBox(
+      [arrow.x + previousX, arrow.y + previousY],
+      [arrow.x + x, arrow.y + y],
+      box,
+    );
+  });
+}
+
+// Clip the segment's parameter range against the open interval on both axes.
+function segmentCrossesBox(start, end, { left, top, right, bottom }) {
+  let enter = 0;
+  let leave = 1;
+  for (const [axis, min, max] of [[0, left, right], [1, top, bottom]]) {
+    const delta = end[axis] - start[axis];
+    if (delta === 0) {
+      if (start[axis] <= min || start[axis] >= max) return false;
+      continue;
+    }
+    const first = (min - start[axis]) / delta;
+    const second = (max - start[axis]) / delta;
+    enter = Math.max(enter, Math.min(first, second));
+    leave = Math.min(leave, Math.max(first, second));
+  }
+  return enter < leave;
 }
 
 // Touching edges do not count as an overlap; a vertical or horizontal line crossing a box does.

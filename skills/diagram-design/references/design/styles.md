@@ -20,7 +20,7 @@ cornerRadius: 8
 ```
 ````
 
-Use six-digit hex colors. Use `background` for the canvas, `foreground` for normal text, `muted` for secondary text, `surface` for nodes, `border` for outlines and `accent` for emphasis. Reserve `success`, `warning` and `danger` for meaningful states. Color use depends on the notation. Pele uses the shared palette for its native elements and series. It cannot infer arbitrary Excalidraw roles from message text.
+Use six-digit hex colors. Use `background` for the canvas, `foreground` for normal text, `muted` for secondary text, `surface` for nodes, `border` for outlines and `accent` for emphasis. Reserve `success`, `warning` and `danger` for meaningful states. Color use depends on the notation. Pele uses the shared palette for elements such as nodes and connectors. Charts use eight distinct category colors across profiles.
 
 Choose `sans-serif`, `monospace` or `handwritten`, or keep an existing numeric Excalidraw font. Pele uses local font stacks. Whiteboard adapts the lettering and palette, Infographic adapts the emphasis. Use Excalidraw for drawn strokes, precise annotations or placed pictograms. Check label fit and contrast after changes.
 
