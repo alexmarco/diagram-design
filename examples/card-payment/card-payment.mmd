@@ -1,0 +1,23 @@
+---
+title: Card payment · 3-D Secure and confirmation
+---
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant Shop
+    participant Stripe
+    Customer->>Shop: Confirm card payment
+    Shop->>Stripe: Confirm PaymentIntent
+    alt Visible 3-D Secure challenge
+        Stripe-->>Customer: Request authentication
+        Customer->>Stripe: Complete challenge
+    else Frictionless authentication
+        Stripe->>Stripe: Authenticate silently
+    end
+    loop Until 2xx or retry window closes
+        Stripe-)Shop: payment_intent.succeeded
+        opt Event ID is new
+            Shop-)Customer: Send receipt
+        end
+        Shop-->>Stripe: 2xx acknowledgement
+    end

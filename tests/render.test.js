@@ -91,73 +91,35 @@ test('Pele caps both exports when a state diagram cannot reflow to the requested
   assert.equal(pngWidth(await readFile(join(outputDirectory, 'states.png'))), 200);
 });
 
-test('renders a diagram to a PNG and an SVG at the requested output path', requiresBrowser, async () => {
-  const outputPath = join(outputDirectory, 'sample.png');
-
-  const { pngPath, svgPath } = await renderExcalidrawFile(sampleDiagram, { outputPath, scale: 1, maxWidth: 1920 });
-
-  assert.equal(pngPath, outputPath);
-  assert.equal(svgPath, join(outputDirectory, 'sample.svg'));
-  assert.deepEqual(await readFile(pngPath).then((png) => png.subarray(0, 8)), PNG_SIGNATURE);
-  assert.match(await readFile(svgPath, 'utf8'), /^<svg[\s>]/);
-});
-
-test('the canvas background of the document shows in both the PNG and the SVG', requiresBrowser, async () => {
+test('Excalidraw exports both formats with its canvas background, scale and width options', requiresBrowser, async () => {
   const diagram = JSON.parse(await readFile(sampleDiagram, 'utf8'));
   diagram.appState.viewBackgroundColor = '#0b1020';
   const darkDiagramPath = join(outputDirectory, 'dark-source.excalidraw');
   await writeFile(darkDiagramPath, JSON.stringify(diagram));
 
-  const { pngPath, svgPath } = await renderExcalidrawFile(darkDiagramPath, {
-    outputPath: join(outputDirectory, 'dark.png'),
-    scale: 1,
-    maxWidth: 1920,
-  });
-
-  assert.match(await readFile(svgPath, 'utf8'), /fill="#0b1020"/);
-  assert.deepEqual(topLeftPixel(await readFile(pngPath)), [0x0b, 0x10, 0x20]);
-});
-
-test('an output path ending in .svg gets a PNG and an SVG side by side, and the SVG is not overwritten', requiresBrowser, async () => {
   const outputPath = join(outputDirectory, 'as-svg', 'sample.svg');
+  const base = await renderExcalidrawFile(darkDiagramPath, { outputPath, scale: 1, maxWidth: 1920 });
+  assert.equal(base.svgPath, outputPath);
+  assert.equal(base.pngPath, join(outputDirectory, 'as-svg', 'sample.png'));
+  const png = await readFile(base.pngPath);
+  const svg = await readFile(base.svgPath, 'utf8');
+  assert.deepEqual(png.subarray(0, 8), PNG_SIGNATURE);
+  assert.match(svg, /^<svg[\s>]/);
+  assert.match(svg, /fill="#0b1020"/);
+  assert.deepEqual(topLeftPixel(png), [0x0b, 0x10, 0x20]);
 
-  const { pngPath, svgPath } = await renderExcalidrawFile(sampleDiagram, { outputPath, scale: 1, maxWidth: 1920 });
+  const scaledPath = join(outputDirectory, 'scale-2.png');
+  const scaled = await renderExcalidrawFile(darkDiagramPath, { outputPath: scaledPath, scale: 2, maxWidth: 1920 });
+  assert.equal(scaled.pngPath, scaledPath);
+  assert.equal(scaled.svgPath, join(outputDirectory, 'scale-2.svg'));
+  const baseWidth = pngWidth(png);
+  const scaledWidth = pngWidth(await readFile(scaled.pngPath));
+  assert.ok(Math.abs(scaledWidth - 2 * baseWidth) <= 1, 'Expected the PNG width to double');
 
-  assert.equal(pngPath, join(outputDirectory, 'as-svg', 'sample.png'));
-  assert.equal(svgPath, outputPath);
-  assert.deepEqual(await readFile(pngPath).then((png) => png.subarray(0, 8)), PNG_SIGNATURE);
-  assert.match(await readFile(svgPath, 'utf8'), /^<svg[\s>]/);
-});
-
-test('an output folder that does not exist yet is created', requiresBrowser, async () => {
-  const outputPath = join(outputDirectory, 'created', 'nested', 'sample.png');
-
-  const { pngPath } = await renderExcalidrawFile(sampleDiagram, { outputPath, scale: 1, maxWidth: 1920 });
-
-  assert.deepEqual(await readFile(pngPath).then((png) => png.subarray(0, 8)), PNG_SIGNATURE);
-});
-
-test('the scale option multiplies the PNG width', requiresBrowser, async () => {
-  const onePath = join(outputDirectory, 'scale-1.png');
-  const twoPath = join(outputDirectory, 'scale-2.png');
-
-  await renderExcalidrawFile(sampleDiagram, { outputPath: onePath, scale: 1, maxWidth: 1920 });
-  await renderExcalidrawFile(sampleDiagram, { outputPath: twoPath, scale: 2, maxWidth: 1920 });
-
-  const widthAtOne = pngWidth(await readFile(onePath));
-  const widthAtTwo = pngWidth(await readFile(twoPath));
-  assert.ok(Math.abs(widthAtTwo - 2 * widthAtOne) <= 1, `expected ~${2 * widthAtOne}, got ${widthAtTwo}`);
-});
-
-test('the Excalidraw width option caps both exports in CSS pixels', requiresBrowser, async () => {
-  const uncappedPath = join(outputDirectory, 'uncapped.png');
   const cappedPath = join(outputDirectory, 'capped.png');
-
-  await renderExcalidrawFile(sampleDiagram, { outputPath: uncappedPath, scale: 1, maxWidth: 1920 });
-  const { svgPath } = await renderExcalidrawFile(sampleDiagram, { outputPath: cappedPath, scale: 1, maxWidth: 200 });
-  assert.match(await readFile(svgPath, 'utf8'), /^<svg\b[^>]*\bwidth="200"/);
-
-  const cappedWidth = pngWidth(await readFile(cappedPath));
-  assert.ok(Math.abs(cappedWidth - 200) <= 1, `expected ~200, got ${cappedWidth}`);
-  assert.ok(cappedWidth < pngWidth(await readFile(uncappedPath)));
+  const capped = await renderExcalidrawFile(darkDiagramPath, { outputPath: cappedPath, scale: 1, maxWidth: 200 });
+  assert.match(await readFile(capped.svgPath, 'utf8'), /^<svg\b[^>]*\swidth="200"/);
+  const cappedWidth = pngWidth(await readFile(capped.pngPath));
+  assert.ok(Math.abs(cappedWidth - 200) <= 1, 'Expected a PNG width of about 200 px');
+  assert.ok(cappedWidth < baseWidth);
 });
