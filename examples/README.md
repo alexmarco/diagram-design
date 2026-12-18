@@ -12,8 +12,9 @@ Both views use Technical Minimal and the same [sample application](../docs/evalu
 Compare the same incident response decision in [Technical Minimal](../docs/evaluations/diagram-skill/style-profile-validation/second-delivery/technical-minimal/incident-mitigate.png), [Blueprint](../docs/evaluations/diagram-skill/style-profile-validation/second-delivery/blueprint/incident-mitigate.png), [Infographic](incident-mitigation/incident-mitigation.png) and [Whiteboard](../docs/evaluations/diagram-skill/style-profile-validation/second-delivery/whiteboard/incident-mitigate.png).
 
 
-## Featured diagrams
+## Recommended examples
 
+These examples follow the skill's engine selection. Use Pele for standard notation. Use Excalidraw when the layout, boundaries or annotations carry meaning. Start with the [PKCE approval sequence in Pele](pkce-sequence/). The [detailed Excalidraw scene](oauth-pkce/) illustrates participant groups, annotations and alternate paths.
 
 | Preview | Example | Diagram type | Style | Editable source | SVG |
 | --- | --- | --- | --- | --- | --- |
@@ -29,8 +30,9 @@ Compare the same incident response decision in [Technical Minimal](../docs/evalu
 | [![RAG concept diagram](concept-rag/concept-rag.png)](concept-rag/) | [concept-rag](concept-rag/) | Concept | Whiteboard (full restyle) | [Excalidraw](concept-rag/concept-rag.excalidraw) | [SVG](concept-rag/concept-rag.svg) |
 | [![Rollback or alternative mitigation](incident-mitigation/incident-mitigation.png)](incident-mitigation/) | [incident-mitigation](incident-mitigation/) | Decision flow | Infographic | [Excalidraw](incident-mitigation/incident-mitigation.excalidraw) | [SVG](incident-mitigation/incident-mitigation.svg) |
 
-## Additional Excalidraw examples
+## Excalidraw guide references
 
+Use these scenes alongside the Excalidraw guides when editing existing diagrams or controlling placement. They also show variations such as the full and reduced shop data models.
 
 | Preview | Example | Diagram type | Style | Editable source | SVG |
 | --- | --- | --- | --- | --- | --- |

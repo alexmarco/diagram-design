@@ -104,8 +104,9 @@ Compare the same incident response decision in [Technical Minimal](docs/evaluati
 
 
 <details>
-<summary>Featured diagrams and source files</summary>
+<summary>Recommended examples and editable sources</summary>
 
+These examples follow the skill's engine selection. Use Pele for standard notation. Use Excalidraw when the layout, boundaries or annotations carry meaning. Start with the [PKCE approval sequence in Pele](examples/pkce-sequence/). The [detailed Excalidraw scene](examples/oauth-pkce/) illustrates participant groups, annotations and alternate paths.
 
 | Preview | Example | Diagram type | Style | Editable source | SVG |
 | --- | --- | --- | --- | --- | --- |
@@ -124,8 +125,9 @@ Compare the same incident response decision in [Technical Minimal](docs/evaluati
 </details>
 
 <details>
-<summary>Additional Excalidraw examples</summary>
+<summary>Excalidraw guide references</summary>
 
+Use these scenes alongside the Excalidraw guides when editing existing diagrams or controlling placement. They also show variations such as the full and reduced shop data models.
 
 | Preview | Example | Diagram type | Style | Editable source | SVG |
 | --- | --- | --- | --- | --- | --- |

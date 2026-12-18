@@ -74,8 +74,33 @@ test('every example folder is in the README gallery with its image, type and sty
   }
 });
 
-test('both galleries link to existing local files', () => {
-  for (const directory of [root, examplesDirectory]) {
+test('both galleries recommend the Pele PKCE example and keep the Excalidraw scene as a guide reference', () => {
+  for (const [directory, prefix] of [[root, 'examples/'], [examplesDirectory, '']]) {
+    const markdown = readText(join(directory, 'README.md'));
+    const start = markdown.indexOf('Recommended examples');
+    const split = markdown.indexOf('Excalidraw guide references', start);
+    assert.ok(start >= 0 && split > start, 'The gallery must distinguish the two sections');
+    const recommended = markdown.slice(start, split);
+    const references = markdown.slice(split);
+    const pele = `[pkce-sequence](${prefix}pkce-sequence/)`;
+    const excalidraw = `[oauth-pkce](${prefix}oauth-pkce/)`;
+    assert.ok(rowWithExample(recommended, pele));
+    assert.ok(rowWithExample(references, excalidraw));
+    assert.equal(rowWithExample(recommended, excalidraw), undefined);
+    assert.equal(rowWithExample(references, pele), undefined);
+  }
+});
+
+test('the two PKCE example pages link to each other', () => {
+  for (const [name, other] of [['oauth-pkce', 'pkce-sequence'], ['pkce-sequence', 'oauth-pkce']]) {
+    const markdown = readText(join(examplesDirectory, name, 'README.md'));
+    assert.ok(markdown.includes(`](../${other}/)`), `${name} must link to ${other}`);
+  }
+});
+
+test('both galleries and the PKCE example pages link to existing local files', () => {
+  const pages = [root, examplesDirectory, join(examplesDirectory, 'oauth-pkce'), join(examplesDirectory, 'pkce-sequence')];
+  for (const directory of pages) {
     const markdown = readText(join(directory, 'README.md'));
     for (const [, target] of markdown.matchAll(/\]\((?!https?:|#)([^)#]+)\)/g)) {
       assert.ok(existsSync(join(directory, target)), `Broken link to ${target}`);
