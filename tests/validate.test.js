@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { resolveDesign } from '../skills/excalidraw-diagram/scripts/resolve_design.js';
-import { validateDocument } from '../skills/excalidraw-diagram/scripts/validate_excalidraw.js';
+import { resolveDesign } from '../skills/diagram-design/scripts/resolve_design.js';
+import { validateDocument } from '../skills/diagram-design/scripts/validate_excalidraw.js';
 
 const design = resolveDesign();
 const PADDING = design.diagrams.padding;
@@ -142,6 +142,16 @@ test('a note covering an arrow or a text is reported, its own text is not', () =
   assert.match(messages([note, arrow]).join('\n'), /why: covers arrow call/);
   assert.match(messages([note, text('label', 'text-on-light', 150, 110, 60, 20)]).join('\n'), /why: covers text label/);
   assert.equal(messages([note, text('why-line-0', 'note', 114, 111, 120, 19)]).length, 0);
+});
+
+test('a note in the empty corner of an arrow route is clear of the arrow', () => {
+  const arrow = {
+    ...line('route', 'message-sync', 0, 0, 100, 100),
+    type: 'arrow', points: [[0, 0], [100, 0], [100, 100]],
+  };
+  const note = shape('why', 'note', 20, 60, 30, 20);
+  assert.deepEqual(messages([note, arrow]), []);
+  assert.match(messages([{ ...note, x: 90 }, arrow]).join('\n'), /why: covers arrow route/);
 });
 
 test('the frame tag and frame texts may sit in the frame corner', () => {

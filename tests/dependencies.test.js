@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { RUNTIME_DEPENDENCIES, dependencyProblem } from '../skills/excalidraw-diagram/scripts/check_dependencies.js';
+import { RUNTIME_DEPENDENCIES, dependencyProblem } from '../skills/diagram-design/scripts/check_dependencies.js';
 
-const SKILL_DIRECTORY = fileURLToPath(new URL('../skills/excalidraw-diagram/', import.meta.url));
+const SKILL_DIRECTORY = fileURLToPath(new URL('../skills/diagram-design/', import.meta.url));
 const SKILL_PACKAGE = JSON.parse(readFileSync(join(SKILL_DIRECTORY, 'package.json'), 'utf8'));
 
 test('the checked dependencies are the ones the skill package declares', () => {
@@ -24,11 +24,11 @@ test('the missing dependencies and the exact install command are reported', () =
     return 'file:///resolved.js';
   };
 
-  const message = dependencyProblem({ resolve, skillDirectory: '/home/me/.claude/skills/excalidraw-diagram' });
+  const message = dependencyProblem({ resolve, skillDirectory: '/home/me/.claude/skills/diagram-design' });
 
   assert.match(message, /yaml/);
   assert.doesNotMatch(message, /esbuild/);
-  assert.match(message, /npm install --omit=dev --prefix "\/home\/me\/\.claude\/skills\/excalidraw-diagram"/);
+  assert.match(message, /npm install --omit=dev --prefix "\/home\/me\/\.claude\/skills\/diagram-design"/);
 });
 
 test('an error other than a missing module is not hidden', () => {
@@ -41,12 +41,12 @@ test('an error other than a missing module is not hidden', () => {
 
 function skillCopyWithoutDependencies() {
   const directory = mkdtempSync(join(tmpdir(), 'skill-nodeps-'));
-  const copy = join(directory, 'excalidraw-diagram');
+  const copy = join(directory, 'diagram-design');
   cpSync(SKILL_DIRECTORY, copy, { recursive: true, filter: (source) => !source.includes('node_modules') });
   return { directory, copy };
 }
 
-for (const script of ['scripts/restyle.js', 'scripts/validate.js', 'references/render_excalidraw.js']) {
+for (const script of ['scripts/restyle.js', 'scripts/validate.js', 'references/render_excalidraw.js', 'scripts/render_pele.js']) {
   test(`${script} prints the install command instead of a module-not-found error`, () => {
     const { directory, copy } = skillCopyWithoutDependencies();
     try {

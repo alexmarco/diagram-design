@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const skillDirectory = join(root, 'skills', 'excalidraw-diagram');
+const skillDirectory = join(root, 'skills', 'diagram-design');
 const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 
 test('json-schema.md documents the image element and the files map', () => {

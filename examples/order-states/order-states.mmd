@@ -1,0 +1,12 @@
+---
+title: Online orders · fulfillment and cancellation
+---
+stateDiagram-v2
+    direction LR
+    [*] --> Created
+    Created --> Paid: Payment received
+    Created --> Cancelled: Payment timeout
+    Paid --> Shipped: Carrier pickup
+    Paid --> Cancelled: Refund before shipping
+    Shipped --> [*]: Delivered
+    Cancelled --> [*]: Closed

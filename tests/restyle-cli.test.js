@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-const CLI_PATH = fileURLToPath(new URL('../skills/excalidraw-diagram/scripts/restyle.js', import.meta.url));
+import { designProfiles } from './fixtures/design-profiles.js';
+const CLI_PATH = fileURLToPath(new URL('../skills/diagram-design/scripts/restyle.js', import.meta.url));
 const FIXTURE_PATH = fileURLToPath(new URL('./fixtures/sequence/login.excalidraw', import.meta.url));
 
 function workspace() {
@@ -66,6 +67,33 @@ test('an explicit --design path wins over the project DESIGN.md', () => {
   assert.equal(participantFill(filePath, 'participant-api'), '#222222');
 });
 
+for (const profile of designProfiles) {
+  test(`${profile} keeps async calls and state transitions solid and returns dashed`, () => {
+    const dir = workspace();
+    const designPath = fileURLToPath(new URL(`../skills/diagram-design/styles/${profile}/DESIGN.md`, import.meta.url));
+    const examples = [
+      { name: 'card-payment', strokes: { 'message-async': 'solid', 'message-return': 'dashed' } },
+      { name: 'order-lifecycle', strokes: { 'message-async': 'solid' } },
+    ];
+
+    for (const { name, strokes } of examples) {
+      const source = new URL(`../examples/${name}/${name}.excalidraw`, import.meta.url);
+      const path = writeFile(join(dir, `${name}.excalidraw`), readFileSync(source, 'utf8'));
+      const result = runCli([path, '--design', designPath], dir);
+      assert.equal(result.status, 0, result.stderr);
+
+      const { elements } = JSON.parse(readFileSync(path, 'utf8'));
+      for (const [role, expected] of Object.entries(strokes)) {
+        const arrows = elements.filter((element) => element.type === 'arrow' && element.customData?.role === role);
+        assert.ok(arrows.length > 0, `${name} has no ${role} arrows`);
+        for (const arrow of arrows) {
+          assert.equal(arrow.strokeStyle, expected, `${name} ${arrow.id} (${role})`);
+        }
+      }
+    }
+  });
+}
+
 test('running restyle twice gives the same file', () => {
   const dir = workspace();
   const filePath = generatedFile(dir);
@@ -99,6 +127,16 @@ test('a missing file exits with an error and writes nothing', () => {
 
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Error: .*missing\.excalidraw/);
+});
+
+test('rejects another JSON format before modifying it', () => {
+  const dir = workspace();
+  const source = '{"type":"other","elements":[]}';
+  const path = writeFile(join(dir, 'other.json'), source);
+  const result = runCli([path], dir);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Invalid Excalidraw file/);
+  assert.equal(readFileSync(path, 'utf8'), source);
 });
 
 test('running without a file exits with a usage message', () => {

@@ -1,0 +1,11 @@
+---
+title: Release gates · main branch
+---
+flowchart TB
+    A([Push to main]) --> B[Build image]
+    B --> C{Tests pass?}
+    C -->|Yes| D[Deploy to staging]
+    D --> E{Smoke test passes?}
+    E -->|Yes| F([Release to production])
+    C -->|No| G[Stop and notify team]
+    E -->|No| G

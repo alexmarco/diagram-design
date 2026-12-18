@@ -1,13 +1,13 @@
 {
   "name": "excalidraw-design-diagrams",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.18"
   },
   "workspaces": [
-    "skills/excalidraw-diagram"
+    "skills/diagram-design"
   ],
   "scripts": {
     "test": "node --test"

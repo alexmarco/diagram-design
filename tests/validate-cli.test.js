@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const CLI_PATH = fileURLToPath(new URL('../skills/excalidraw-diagram/scripts/validate.js', import.meta.url));
+const CLI_PATH = fileURLToPath(new URL('../skills/diagram-design/scripts/validate.js', import.meta.url));
 
 function diagramFile(elements) {
   const path = join(mkdtempSync(join(tmpdir(), 'validate-cli-')), 'diagram.excalidraw');
@@ -39,4 +39,12 @@ test('a missing file argument prints the usage', () => {
 
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Usage: node validate\.js <file\.excalidraw>/);
+});
+
+test('rejects JSON without an Excalidraw scene', () => {
+  const path = join(mkdtempSync(join(tmpdir(), 'validate-cli-')), 'other.json');
+  writeFileSync(path, '{}');
+  const result = runCli(path);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Invalid Excalidraw file/);
 });

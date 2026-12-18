@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const skillDirectory = join(root, 'skills', 'excalidraw-diagram');
+const skillDirectory = join(root, 'skills', 'diagram-design');
 
 // Normalizes line endings so the assertions hold for CRLF working copies on Windows.
 const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
@@ -14,13 +14,14 @@ const lineCount = (text) => text.split('\n').filter((line) => line.trim() !== ''
 function localLinks(markdown) {
   return [...markdown.matchAll(/\]\(([^)\s]+)\)/g)]
     .map((match) => match[1])
-    .filter((target) => !/^(https?:|#|mailto:)/.test(target));
+    .filter((target) => !/^(https?:|#|mailto:)/.test(target))
+    .map((target) => target.replace(/#.*$/, ''));
 }
 
 test('SKILL.md is a short index: frontmatter plus under 80 non-empty lines', () => {
   const skill = readText(join(skillDirectory, 'SKILL.md'));
 
-  assert.match(skill, /^---\nname: excalidraw-diagram\ndescription: .+\n---\n/);
+  assert.match(skill, /^---\nname: diagram-design\ndescription: .+\n---\n/);
   assert.ok(lineCount(skill) < 80, `SKILL.md has ${lineCount(skill)} non-empty lines`);
 });
 
@@ -40,6 +41,59 @@ test('SKILL.md documents the restyle, validate and render commands and no genera
   assert.match(skill, /validate\.js/);
   assert.match(skill, /render_excalidraw\.js/);
   assert.doesNotMatch(skill, /generate_sequence/);
+});
+
+test('new technical drawings default to Technical Minimal after explicit and project designs', () => {
+  const skill = readText(join(skillDirectory, 'SKILL.md'));
+  const policy = skill.match(/^### Choosing a design\n([\s\S]*?)(?=\n## |(?![\s\S]))/m)?.[1];
+
+  assert.ok(policy, 'missing the design selection policy');
+  assert.match(policy, /requested.*style[\s\S]*project.*`DESIGN\.md`[\s\S]*new technical diagram[\s\S]*Technical Minimal/i);
+  assert.match(policy, /styles\/technical-minimal\/DESIGN\.md/);
+  assert.match(policy, /--design[\s\S]*restyle\.js[\s\S]*validate\.js/);
+  assert.match(policy, /existing diagram/i);
+});
+
+test('shared drawing rules put connector layout before annotations and document endpoint geometry', () => {
+  const skill = readText(join(skillDirectory, 'SKILL.md'));
+  const schema = readText(join(skillDirectory, 'references', 'json-schema.md'));
+  const flow = readText(join(skillDirectory, 'references', 'flow.md'));
+  assert.match(skill, /nodes and connectors before.*annotations/i);
+  assert.match(skill, /move.*annotations/i);
+  assert.match(schema, /^## Connector geometry$/m);
+  for (const topic of [/last point/i, /diamond/i, /bounding box/i, /gap/i, /render/i]) {
+    assert.match(schema.slice(schema.indexOf('## Connector geometry')), topic);
+  }
+  assert.match(flow, /json-schema\.md#connector-geometry/);
+});
+
+test('flow routing is completed before annotations and reviewed without them', () => {
+  const guide = readText(join(skillDirectory, 'references', 'flow.md'));
+  const routing = guide.match(/## Connection-first layout\n([\s\S]*?)(?=\n## |$)/)?.[1];
+
+  assert.ok(routing, 'missing the connection-first layout procedure');
+  assert.match(routing, /annotations absent/i);
+  assert.match(routing, /keep.*rout.*fixed/i);
+  assert.match(routing, /reserve nearby space.*notes/i);
+  assert.match(routing, /keep each note beside.*step/i);
+  assert.match(routing, /relocate only.*conflicting note.*nearby/i);
+  assert.match(routing, /preserve.*unaffected note positions/i);
+  assert.match(routing, /temporarily hidden/i);
+  assert.match(routing, /each bend/i);
+  assert.match(routing, /relocate.*note/i);
+  assert.match(guide.slice(guide.indexOf('## Workflow'), guide.indexOf('## Layout')), /#connection-first-layout/);
+  assert.match(guide.slice(guide.indexOf('## Visual checklist')), /detour.*annotation/i);
+});
+
+test('flow annotations use left-aligned free text and a single left border instead of flow nodes', () => {
+  const guide = readText(join(skillDirectory, 'references', 'flow.md'));
+  const annotations = guide.match(/^- \*\*Annotations:\*\* .+$/m)?.[0];
+
+  assert.ok(annotations, 'missing annotation layout rules');
+  for (const topic of [/left-aligned/i, /free text/i, /role `body`/i, /vertical.*`line`/i, /left border/i, /transparent/i, /arrowheads/i]) {
+    assert.match(annotations, topic, `annotation rules do not cover ${topic}`);
+  }
+  assert.match(guide.slice(guide.indexOf('## Visual checklist')), /annotations.*left border/i);
 });
 
 test('SKILL.md does not repeat the sequence checklist', () => {

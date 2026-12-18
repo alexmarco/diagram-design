@@ -4,7 +4,7 @@ import { cpSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkExamples } from '../skills/excalidraw-diagram/scripts/check_examples.js';
+import { checkExamples } from '../skills/diagram-design/scripts/check_examples.js';
 
 const EXAMPLES_DIR = fileURLToPath(new URL('../examples', import.meta.url));
 const OAUTH_DIR = join(EXAMPLES_DIR, 'oauth-pkce');
@@ -37,6 +37,19 @@ test('the examples of the repository pass the check', () => {
 
 test('a complete example listed in the index has no problems', () => {
   assert.deepEqual(problemsOf(examplesWithOauth()), []);
+});
+
+test('a Pele example needs valid Mermaid and its own exports', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'examples-check-'));
+  const folder = join(dir, 'order-states');
+  cpSync(join(EXAMPLES_DIR, 'order-states'), folder, { recursive: true });
+  writeFileSync(join(dir, 'README.md'), '[order-states](order-states/)');
+  assert.deepEqual(checkExamples(dir), []);
+  cpSync(join(OAUTH_DIR, 'oauth-pkce.svg'), join(folder, 'order-states.svg'));
+  assert.deepEqual(checkExamples(dir), ['order-states: order-states.svg was not rendered by Pele']);
+  writeFileSync(join(folder, 'order-states.mmd'), 'flowchart LR\n A --> B[unclosed');
+  const problems = problemsOf(dir);
+  assert.ok(problems.some((problem) => problem.startsWith('order-states: could not be checked')));
 });
 
 test('an example without its PNG is reported', () => {

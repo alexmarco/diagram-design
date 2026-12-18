@@ -1,0 +1,60 @@
+{
+  "skill_name": "diagram-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Read inputs/architecture-source/README.md and all supplied application source in inputs/architecture-source/src/. Create a publication-ready Excalidraw architecture diagram showing the web app, API, worker, database, object storage, and the request and background-processing paths. Use only relationships supported by the source; do not invent external services. Save architecture.excalidraw, architecture.png, and architecture.svg directly in outputs/.",
+      "expected_output": "An architecture diagram faithful to the synthetic thumbnail application, including its database-backed job queue rather than an invented queue service.",
+      "files": [
+        "fixtures/architecture-source/README.md",
+        "fixtures/architecture-source/src/web.js",
+        "fixtures/architecture-source/src/api.js",
+        "fixtures/architecture-source/src/worker.js",
+        "fixtures/architecture-source/src/store.js"
+      ],
+      "expectations": [
+        "outputs/ contains architecture.excalidraw, architecture.png, and architecture.svg.",
+        "The Excalidraw source passes validate.js, and fresh PNG and SVG exports render successfully.",
+        "The diagram represents the web app, API, worker, database, and object storage without adding unsupported external services.",
+        "The connections agree with the source: web calls API, API stores originals and enqueues in the database, worker claims jobs from the database and reads/writes object storage."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Create a data-model diagram for inputs/library-loan-schema.md. Preserve the composite primary key on LoanCopy (loan_id, copy_id), show all foreign keys and relationship cardinalities, and show returned_at as optional without inventing a Return entity. Include a title and a concise key/cardinality legend. Save library.excalidraw, library.png, and library.svg directly in outputs/.",
+      "expected_output": "A library-loan data model with four entities, a composite-key join entity, correct keys, cardinalities, and nullable return timestamp.",
+      "files": ["fixtures/library-loan-schema.md"],
+      "expectations": [
+        "outputs/ contains library.excalidraw, library.png, and library.svg.",
+        "The Excalidraw source passes validate.js, and fresh PNG and SVG exports render successfully.",
+        "Member, Loan, Copy, and LoanCopy are represented, with both loan_id and copy_id marked as LoanCopy's composite primary key and foreign keys.",
+        "Relationships and optionality match the schema, including Loan.member_id, nullable returned_at, and no invented Return entity."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Edit inputs/manual-edit/starter.excalidraw to add a failure path from Start through a Retry? decision: Yes loops back to Start, and No proceeds to Done. Keep the existing direct Start-to-Done flow and preserve the manually added note exactly, including its text, position, and element identity. Do not regenerate the diagram from scratch. Save edited.excalidraw, edited.png, and edited.svg directly in outputs/.",
+      "expected_output": "The existing diagram extended with a retry decision, while preserving existing elements and the manually positioned release-freeze note.",
+      "files": ["fixtures/manual-edit/starter.excalidraw"],
+      "expectations": [
+        "outputs/ contains edited.excalidraw, edited.png, and edited.svg.",
+        "The Excalidraw source passes validate.js, and fresh PNG and SVG exports render successfully.",
+        "The manual-note-release-window element retains its ID, text 'Release freeze: 2026-05-01', x=190, and y=140.",
+        "All original element IDs and the direct Start-to-Done connection remain, alongside a Retry? decision with Yes returning to Start and No leading to Done."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "The documentation page outputs/incident-response.md is a working copy of inputs/constrained-docs/incident-response.md and has a narrow 760-pixel content column. Create a readable flow diagram for the full incident-response procedure, then integrate it into the working page with a relative image embed. Keep all original procedure text intact. You may use an overview or split views if that improves readability; each rendered PNG must be no wider than 760 physical pixels. Save the .excalidraw source, PNG, and SVG exports directly beside the working page in outputs/.",
+      "expected_output": "An intact documentation page with a working relative image embed and readable incident flow, including escalation, rollback decisions, verification loops, and closure gates at 760 pixels.",
+      "files": ["fixtures/constrained-docs/incident-response.md"],
+      "expectations": [
+        "outputs/ contains incident-response.md and at least one .excalidraw source with matching PNG and SVG exports.",
+        "Every Excalidraw source passes validate.js, and fresh PNG and SVG exports render successfully.",
+        "The page preserves its original procedure text and embeds an existing local PNG or SVG using a relative path.",
+        "Every rendered PNG is no wider than 760 physical pixels.",
+        "The diagram preserves the documented confirmation, escalation, rollback, failed-recovery loop, and closure conditions."
+      ]
+    }
+  ]
+}
