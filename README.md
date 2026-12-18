@@ -153,7 +153,7 @@ define what changes. The diagram file does not change: restyling it recolors eve
 
 ## Install the skill
 
-**Migration from `excalidraw-diagram`.** Install `diagram-design` and update explicit skill invocations and script paths. Retire the old installation after preserving local customizations. Existing Excalidraw files and designs need no conversion. The repository name stays the same.
+**Migration from `excalidraw-diagram`.** Install `diagram-design` and update explicit skill invocations and script paths. Retire the old installation after preserving local customizations. Existing Excalidraw files and designs need no conversion. The repository name stays the same. See the [v0.2.0 migration notes](docs/releases/v0.2.0.md).
 
 Install it with the [`skills`](https://github.com/vercel-labs/skills) CLI. Run it in your project to install the skill
 there, or add `-g` to make it available in every project:
