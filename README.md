@@ -104,14 +104,14 @@ define what changes. The diagram file does not change: restyling it recolors eve
 
 ## Install the skill
 
-**Migration from `excalidraw-diagram`.** Install `diagram-design` and update explicit skill invocations and script paths. Retire the old installation after preserving local customizations. Existing Excalidraw files and designs need no conversion. The repository name stays the same. See the [v0.2.0 migration notes](docs/releases/v0.2.0.md).
+**Migration from `excalidraw-diagram`.** Install `diagram-design` and update explicit skill invocations and script paths. Retire the old installation after preserving local customizations. Existing Excalidraw files and designs need no conversion. See the [v0.2.0 migration notes](docs/releases/v0.2.0.md) and [v0.2.1 release notes](docs/releases/v0.2.1.md).
 
 Install it with the [`skills`](https://github.com/vercel-labs/skills) CLI. Run it in your project to install the skill
 there, or add `-g` to make it available in every project:
 
 ```bash
-npx skills add alexmarco/excalidraw-design-diagrams --skill diagram-design -a claude-code
-npx skills add alexmarco/excalidraw-design-diagrams --skill diagram-design -a claude-code -g
+npx skills add alexmarco/diagram-design --skill diagram-design -a claude-code
+npx skills add alexmarco/diagram-design --skill diagram-design -a claude-code -g
 ```
 
 On Windows, add `--copy` if creating symlinks is not allowed. The CLI copies only the `skills/diagram-design/`
