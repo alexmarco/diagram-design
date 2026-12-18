@@ -90,7 +90,7 @@ The profile sets the appearance of each role. Plan phase bands, spacing and icon
 
 ## Examples gallery
 
-Browse the [example gallery](examples/README.md) for editable sources and exports. The [Excalidraw guide references](docs/excalidraw-references/README.md) support the drawing guides and regression tests.
+Browse the [example gallery](examples/README.md) for editable sources and exports. The [PKCE reference in Excalidraw](docs/excalidraw-references/oauth-pkce/) accompanies the sequence guide and provides a scene for regression tests.
 
 ### How a project style overrides the base
 
@@ -98,11 +98,9 @@ The base design in [`skills/diagram-design/DESIGN.md`](skills/diagram-design/DES
 `DESIGN.md` in the example folder (or the one passed with `--design`) overrides it token by token, so it only needs to
 define what changes. The diagram file does not change: restyling it recolors every element through its role.
 
-- Base style, no `DESIGN.md`: [oauth-pkce](docs/excalidraw-references/oauth-pkce/), [card-payment](docs/excalidraw-references/card-payment/),
-  [order-lifecycle](docs/excalidraw-references/order-lifecycle/), [online-shop-data-model](docs/excalidraw-references/online-shop-data-model/) and
-  [online-shop-reduced](docs/excalidraw-references/online-shop-reduced/) and [web-app-icons](examples/web-app-icons/).
+- Base style, no `DESIGN.md`: [oauth-pkce](docs/excalidraw-references/oauth-pkce/) and [web-app-icons](examples/web-app-icons/).
 - Complete override, which replaces the palette, font, corner radius, roughness and canvas background (roles it does not redefine come from the base): [concept-rag](examples/concept-rag/DESIGN.md) (whiteboard) and [web-app-architecture](examples/web-app-architecture/DESIGN.md) (blueprint).
-- Partial override, which changes only the colors and the font and inherits everything else: [ci-cd-pipeline](docs/excalidraw-references/ci-cd-pipeline/DESIGN.md) (corporate grey).
+- [Corporate Grey](docs/design-examples/partial/DESIGN.md) overrides the colors and font and inherits the remaining settings.
 
 ## Install the skill
 

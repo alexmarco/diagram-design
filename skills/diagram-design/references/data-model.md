@@ -1,6 +1,6 @@
 # Data Model Diagrams
 
-Use this guide for the tables of a database and how they relate: entities, fields, keys, cardinalities. You write the `.excalidraw` file directly: geometry and a role on every element. `restyle.js` then applies colors and fonts from `DESIGN.md`. The reference result is [`docs/excalidraw-references/online-shop-data-model/`](https://github.com/alexmarco/diagram-design/tree/main/docs/excalidraw-references/online-shop-data-model/); its PNG is an optional reference for the intended result.
+Use this guide for the tables of a database and how they relate: entities, fields, keys, cardinalities. You write the `.excalidraw` file directly: geometry and a role on every element. `restyle.js` then applies colors and fonts from `DESIGN.md`. For standard entity-relationship notation with automatic layout, see [Library loans in Pele](https://github.com/alexmarco/diagram-design/tree/main/examples/library-loans/).
 
 ## Workflow
 
@@ -43,7 +43,7 @@ Text inside a shape (table name, badge) has `containerId` set to the shape, `ver
 
 ## Reduced view
 
-The reduced view is an overview of the same model: each entity is a box with only its name, joined by relationships with cardinalities. Draw it as a diagram of its own, never as a mode inside a full diagram. Use it when the reader needs the shape of the model (which entities exist, how they relate) and not its fields; use the full view when the reader needs keys and fields. The reference result is [`docs/excalidraw-references/online-shop-reduced/`](https://github.com/alexmarco/diagram-design/tree/main/docs/excalidraw-references/online-shop-reduced/), the same model as the full example.
+The reduced view is an overview of the same model: each entity is a box with only its name, joined by relationships with cardinalities. Draw it as a diagram of its own, never as a mode inside a full diagram. Use it when the reader needs the shape of the model (which entities exist, how they relate) and not its fields; use the full view when the reader needs keys and fields.
 
 Everything in [Relationships](#relationships) applies unchanged (line, crow foot, cardinality texts, verb, join tables as entities of their own). These rules replace the table rules of [Layout](#layout) and [Keys](#keys):
 

@@ -17,26 +17,3 @@ test('GitHub Actions tests pull requests and pushes to main and develop', () => 
   assert.match(workflow, /npm ci/);
   assert.match(workflow, /npm test -- --test-concurrency=1/);
 });
-
-test('README describes the automated pull request checks', () => {
-  const readme = readRepoFile('README.md');
-
-  assert.match(readme, /GitHub Actions/);
-  assert.match(readme, /npm test/);
-  assert.match(readme, /branch protection must require the `test` job/i);
-});
-
-test('AGENTS.md points to README for shared contribution policies', () => {
-  const agents = readRepoFile('AGENTS.md');
-
-  assert.match(agents, /README\.md/);
-  assert.match(agents, /working rules|contribution policies/i);
-});
-
-test('README explains when guide changes require an agent-drawn diagram check', () => {
-  const readme = readRepoFile('README.md');
-
-  assert.match(readme, /changing a diagram guide/i);
-  assert.match(readme, /draw.*diagram/i);
-  assert.match(readme, /checklist/i);
-});

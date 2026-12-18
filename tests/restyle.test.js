@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveDesign } from '../skills/diagram-design/scripts/resolve_design.js';
 import { restyleDocument } from '../skills/diagram-design/scripts/restyle_excalidraw.js';
+import { designProfiles } from './fixtures/design-profiles.js';
 
 const FIXTURE_PATH = fileURLToPath(new URL('./fixtures/sequence/login.excalidraw', import.meta.url));
 // Style the fixture with the current base design first, so the tests do not depend on past token values.
@@ -65,6 +66,22 @@ test('changing the arrowhead of a message role changes only the arrows of that r
     }
   }
 });
+
+for (const profile of designProfiles) {
+  test(`${profile} restyles async arrows as solid and returns as dashed`, () => {
+    const explicitPath = fileURLToPath(new URL(`../skills/diagram-design/styles/${profile}/DESIGN.md`, import.meta.url));
+    const design = resolveDesign({ explicitPath });
+    const roles = ['message-async', 'message-return'];
+    const elements = roles.map((role) => ({
+      id: role, type: 'arrow', strokeStyle: 'dotted', customData: { role },
+    }));
+
+    const { document, unstyledIds } = restyleDocument({ elements }, design);
+
+    assert.deepEqual(unstyledIds, []);
+    assert.deepEqual(document.elements.map(({ strokeStyle }) => strokeStyle), ['solid', 'dashed']);
+  });
+}
 
 test('elements without a known role are left as they are and reported', () => {
   const handDrawn = { id: 'hand-note', type: 'rectangle', x: 0, y: 0, width: 10, height: 10, strokeColor: '#000000' };

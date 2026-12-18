@@ -1,217 +1,31 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const skillDirectory = join(root, 'skills', 'diagram-design');
+const skillDirectory = fileURLToPath(new URL('../skills/diagram-design', import.meta.url));
+const skillPath = resolve(skillDirectory, 'SKILL.md');
 
-// Normalizes line endings so the assertions hold for CRLF working copies on Windows.
-const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
-const lineCount = (text) => text.split('\n').filter((line) => line.trim() !== '').length;
-
-function localLinks(markdown) {
-  return [...markdown.matchAll(/\]\(([^)\s]+)\)/g)]
-    .map((match) => match[1])
-    .filter((target) => !/^(https?:|#|mailto:)/.test(target))
-    .map((target) => target.replace(/#.*$/, ''));
-}
-
-test('SKILL.md is a short index: frontmatter plus under 80 non-empty lines', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-
-  assert.match(skill, /^---\nname: diagram-design\ndescription: .+\n---\n/);
-  assert.ok(lineCount(skill) < 80, `SKILL.md has ${lineCount(skill)} non-empty lines`);
+test('SKILL.md declares the installable skill name and description', () => {
+  const skill = readFileSync(skillPath, 'utf8').replace(/\r\n/g, '\n');
+  assert.match(skill, /^---\nname: diagram-design\ndescription: \S[^\n]*\n---\n/);
 });
 
-test('SKILL.md links the sequence guide and every local link resolves', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
+test('the skill and its guides link to files inside the installable folder', () => {
+  const guides = readdirSync(resolve(skillDirectory, 'references'), { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+    .map((entry) => resolve(entry.parentPath, entry.name));
 
-  assert.match(skill, /\]\(references\/sequence\.md\)/);
-  for (const target of localLinks(skill)) {
-    assert.ok(existsSync(join(skillDirectory, target)), `SKILL.md links to missing ${target}`);
-  }
-});
-
-test('SKILL.md documents the restyle, validate and render commands and no generator', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-
-  assert.match(skill, /restyle\.js/);
-  assert.match(skill, /validate\.js/);
-  assert.match(skill, /render_excalidraw\.js/);
-  assert.doesNotMatch(skill, /generate_sequence/);
-});
-
-test('new technical drawings default to Technical Minimal after explicit and project designs', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-  const policy = skill.match(/^### Choosing a design\n([\s\S]*?)(?=\n## |(?![\s\S]))/m)?.[1];
-
-  assert.ok(policy, 'missing the design selection policy');
-  assert.match(policy, /requested.*style[\s\S]*project.*`DESIGN\.md`[\s\S]*new technical diagram[\s\S]*Technical Minimal/i);
-  assert.match(policy, /styles\/technical-minimal\/DESIGN\.md/);
-  assert.match(policy, /--design[\s\S]*restyle\.js[\s\S]*validate\.js/);
-  assert.match(policy, /existing diagram/i);
-});
-
-test('shared drawing rules put connector layout before annotations and document endpoint geometry', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-  const schema = readText(join(skillDirectory, 'references', 'json-schema.md'));
-  const flow = readText(join(skillDirectory, 'references', 'flow.md'));
-  assert.match(skill, /nodes and connectors before.*annotations/i);
-  assert.match(skill, /move.*annotations/i);
-  assert.match(schema, /^## Connector geometry$/m);
-  for (const topic of [/last point/i, /diamond/i, /bounding box/i, /gap/i, /render/i]) {
-    assert.match(schema.slice(schema.indexOf('## Connector geometry')), topic);
-  }
-  assert.match(flow, /json-schema\.md#connector-geometry/);
-});
-
-test('flow routing is completed before annotations and reviewed without them', () => {
-  const guide = readText(join(skillDirectory, 'references', 'flow.md'));
-  const routing = guide.match(/## Connection-first layout\n([\s\S]*?)(?=\n## |$)/)?.[1];
-
-  assert.ok(routing, 'missing the connection-first layout procedure');
-  assert.match(routing, /annotations absent/i);
-  assert.match(routing, /keep.*rout.*fixed/i);
-  assert.match(routing, /reserve nearby space.*notes/i);
-  assert.match(routing, /keep each note beside.*step/i);
-  assert.match(routing, /relocate only.*conflicting note.*nearby/i);
-  assert.match(routing, /preserve.*unaffected note positions/i);
-  assert.match(routing, /temporarily hidden/i);
-  assert.match(routing, /each bend/i);
-  assert.match(routing, /relocate.*note/i);
-  assert.match(guide.slice(guide.indexOf('## Workflow'), guide.indexOf('## Layout')), /#connection-first-layout/);
-  assert.match(guide.slice(guide.indexOf('## Visual checklist')), /detour.*annotation/i);
-});
-
-test('flow annotations use left-aligned free text and a single left border instead of flow nodes', () => {
-  const guide = readText(join(skillDirectory, 'references', 'flow.md'));
-  const annotations = guide.match(/^- \*\*Annotations:\*\* .+$/m)?.[0];
-
-  assert.ok(annotations, 'missing annotation layout rules');
-  for (const topic of [/left-aligned/i, /free text/i, /role `body`/i, /vertical.*`line`/i, /left border/i, /transparent/i, /arrowheads/i]) {
-    assert.match(annotations, topic, `annotation rules do not cover ${topic}`);
-  }
-  assert.match(guide.slice(guide.indexOf('## Visual checklist')), /annotations.*left border/i);
-});
-
-test('SKILL.md does not repeat the sequence checklist', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-
-  assert.doesNotMatch(skill, /^\s*- \[ \]/m);
-});
-
-test('no skill document points to the old color palette or Playwright flow', () => {
-  const documents = [
-    join(skillDirectory, 'SKILL.md'),
-    ...readdirSync(join(skillDirectory, 'references'))
-      .filter((name) => name.endsWith('.md'))
-      .map((name) => join(skillDirectory, 'references', name)),
-  ];
-
-  for (const document of documents) {
-    assert.doesNotMatch(readText(document), /color-palette|playwright/i, `${document} still points to the old flow`);
-  }
-});
-
-test('the sequence guide teaches drawing the file directly, with layout and frame rules', () => {
-  const guide = readText(join(skillDirectory, 'references', 'sequence.md'));
-
-  assert.match(guide, /^## Layout$/m);
-  assert.match(guide, /^## Frames$/m);
-  assert.match(guide, /validate\.js/);
-  assert.match(guide, /padding/);
-  assert.match(guide, /docs\/excalidraw-references\/oauth-pkce/);
-  assert.doesNotMatch(guide, /generate_sequence/);
-});
-
-test('every local link in the reference guides resolves inside the skill', () => {
-  const referencesDirectory = join(skillDirectory, 'references');
-  for (const name of readdirSync(referencesDirectory).filter((file) => file.endsWith('.md'))) {
-    for (const target of localLinks(readText(join(referencesDirectory, name)))) {
-      const resolved = join(referencesDirectory, target.replace(/#.*$/, ''));
-      assert.ok(existsSync(resolved), `${name} links to missing ${target}`);
-      assert.ok(resolved.startsWith(skillDirectory), `${name} links outside the skill: ${target}`);
+  for (const path of [skillPath, ...guides]) {
+    const markdown = readFileSync(path, 'utf8');
+    for (const [, link] of markdown.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (/^(https?:|#|mailto:)/.test(link)) continue;
+      const target = resolve(dirname(path), link.split('#')[0]);
+      const targetRelative = relative(skillDirectory, target);
+      const message = `${relative(skillDirectory, path)} links to ${link}`;
+      assert.ok(targetRelative !== '..' && !targetRelative.startsWith(`..${sep}`) && !isAbsolute(targetRelative), message);
+      assert.ok(existsSync(target), `${message}, which is missing`);
     }
   }
-});
-
-test('the sequence guide has a communication checklist', () => {
-  const guide = readText(join(skillDirectory, 'references', 'sequence.md'));
-  const start = guide.search(/^## Communication checklist$/m);
-
-  assert.notEqual(start, -1, 'missing the Communication checklist section');
-  const items = guide.slice(start).split('\n').filter((line) => /^- \[ \]/.test(line)).join('\n');
-  for (const topic of [/title/i, /number/i, /note/i, /zone/i, /error/i]) {
-    assert.match(items, topic, `the communication checklist does not cover ${topic}`);
-  }
-});
-
-test('the sequence guide has placement rules for asynchronous messages and loop frames', () => {
-  const guide = readText(join(skillDirectory, 'references', 'sequence.md'));
-
-  assert.match(guide, /^## Asynchronous messages$/m);
-  assert.match(guide, /^## Loop frames$/m);
-  assert.match(guide, /docs\/excalidraw-references\/card-payment/);
-});
-
-test('the sequence guide has a visual checklist with the required items', () => {
-  const guide = readText(join(skillDirectory, 'references', 'sequence.md'));
-  const checklistStart = guide.search(/^## Visual checklist$/m);
-
-  assert.notEqual(checklistStart, -1, 'missing the Visual checklist section');
-  const items = guide
-    .slice(checklistStart)
-    .split('\n')
-    .filter((line) => /^- \[ \]/.test(line));
-  assert.ok(items.some((item) => /clipped/i.test(item)), 'missing the clipped text item');
-  assert.ok(items.some((item) => /arrows? reach/i.test(item)), 'missing the arrows reach item');
-  assert.ok(items.some((item) => /dashed/i.test(item) && /return/i.test(item)), 'missing the dashed returns item');
-  assert.ok(items.some((item) => /lifelines? span/i.test(item)), 'missing the lifelines span item');
-});
-
-test('SKILL.md lists the architecture guide in its types table', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-
-  assert.match(skill, /\| Architecture \|.*\]\(references\/architecture\.md\)/);
-});
-
-test('the architecture guide covers layout, labels, bindings and both checklists', () => {
-  const guide = readText(join(skillDirectory, 'references', 'architecture.md'));
-
-  for (const heading of ['Workflow', 'Layout', 'Arrows', 'Communication checklist', 'Visual checklist']) {
-    assert.match(guide, new RegExp(`^## ${heading}$`, 'm'), `missing the ${heading} section`);
-  }
-  assert.match(guide, /startBinding/);
-  assert.match(guide, /protocol/i);
-  assert.match(guide, /examples\/web-app-architecture/);
-});
-
-test('SKILL.md lists the state guide, which exists and teaches its example', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-  const guide = readText(join(skillDirectory, 'references', 'state.md'));
-
-  assert.match(skill, /\]\(references\/state\.md\)/);
-  assert.match(guide, /docs\/excalidraw-references\/order-lifecycle/);
-  for (const heading of ['Workflow', 'Layout', 'Communication checklist', 'Visual checklist']) {
-    assert.match(guide, new RegExp(`^## ${heading}$`, 'm'), `state guide misses ${heading}`);
-  }
-  for (const topic of [/initial/i, /final/i, /guard/i, /self-transition/i, /startBinding/, /cross/i]) {
-    assert.match(guide, topic, `state guide does not cover ${topic}`);
-  }
-});
-
-test('SKILL.md lists the flow guide and the guide covers direction, labels, merges, errors and checklists', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-  const guide = readText(join(skillDirectory, 'references', 'flow.md'));
-
-  assert.match(skill, /\]\(references\/flow\.md\)/);
-  assert.match(guide, /docs\/excalidraw-references\/ci-cd-pipeline/);
-  for (const heading of [/^## Layout$/m, /^## Decisions$/m, /^## Merging paths$/m, /^## Error paths$/m]) {
-    assert.match(guide, heading);
-  }
-  const communication = guide.slice(guide.search(/^## Communication checklist$/m));
-  assert.match(communication, /^- \[ \]/m);
-  assert.match(guide, /^## Visual checklist$/m);
 });

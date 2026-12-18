@@ -47,7 +47,7 @@ A frame is a combined fragment: `alt` (one branch runs), `opt` (runs only if its
 
 ## Asynchronous messages
 
-Use `message-async` when the sender does not wait for the answer: a webhook, an event, an e-mail. [`docs/excalidraw-references/card-payment/`](https://github.com/alexmarco/diagram-design/tree/main/docs/excalidraw-references/card-payment/) shows both cases.
+Use `message-async` when the sender does not wait for the answer, as with a webhook, an event or an e-mail.
 
 - **Look:** a solid line with an open head, never dashed: dashed means a reply.
 - **Sender:** it is busy only while it works, so its bar covers that work and nothing more; a sender that just emits the message has no bar, and its arrow starts on the lifeline. A sender that then waits for a reply keeps its bar until the reply arrives.

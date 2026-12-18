@@ -1,157 +1,74 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'pele';
+import { readExcalidraw } from '../skills/diagram-design/scripts/read_excalidraw.js';
+import { resolveDesign } from '../skills/diagram-design/scripts/resolve_design.js';
+import { resolvePeleTheme } from '../skills/diagram-design/scripts/resolve_pele_theme.js';
+import { restyleDocument } from '../skills/diagram-design/scripts/restyle_excalidraw.js';
+import { validateDocument } from '../skills/diagram-design/scripts/validate_excalidraw.js';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const skillDirectory = join(root, 'skills', 'diagram-design');
-const examplesDirectory = join(root, 'examples');
-const referencesDirectory = join(root, 'docs', 'excalidraw-references');
-const NOT_GUIDES = ['README.md', 'element-templates.md', 'json-schema.md'];
+const root = fileURLToPath(new URL('../', import.meta.url));
+const examples = join(root, 'examples');
+const references = join(root, 'docs', 'excalidraw-references');
+const gallery = readFileSync(join(examples, 'README.md'), 'utf8');
+const folders = readdirSync(examples, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory());
 
-const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
-const guideNames = readdirSync(join(skillDirectory, 'references')).filter(
-  (name) => name.endsWith('.md') && !NOT_GUIDES.includes(name),
-);
-const exampleNames = readdirSync(examplesDirectory, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name);
-
-function typesTable() {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-  const start = skill.search(/^\| Type \|/m);
-  assert.notEqual(start, -1, 'SKILL.md has no types table');
-  return skill.slice(start).split('\n\n')[0];
-}
-
-// The cells of the table row whose "Example" cell is exactly the given link.
-function rowWithExample(markdown, exampleLink) {
-  return markdown
-    .split('\n')
+test('the gallery links one editable source per diagram and both exports fit within 760 px', () => {
+  const rows = gallery.split(/\r?\n/)
     .filter((line) => line.startsWith('|'))
-    .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()))
-    .find((cells) => cells[1] === exampleLink);
-}
+    .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()));
+  assert.ok(folders.length > 0, 'The gallery is empty');
 
-test('every guide in the references folder is linked from the SKILL.md types table', () => {
-  const table = typesTable();
-
-  for (const name of guideNames) {
-    assert.ok(table.includes(`](references/${name})`), `the types table does not link ${name}`);
-  }
-});
-
-test('every guide linked from the types table exists', () => {
-  for (const [, target] of typesTable().matchAll(/\]\((references\/[^)]+)\)/g)) {
-    assert.ok(existsSync(join(skillDirectory, target)), `the types table links to missing ${target}`);
-  }
-});
-
-test('every example folder is listed in the examples index', () => {
-  const index = readText(join(examplesDirectory, 'README.md'));
-
-  for (const name of exampleNames) {
-    assert.ok(index.includes(`[${name}](${name}/)`), `the examples index does not list ${name}`);
-  }
-});
-
-test('the root README links to the single gallery', () => {
-  const readme = readText(join(root, 'README.md'));
-  assert.match(readme, /\]\(examples\/README\.md\)/);
-  assert.ok(exampleNames.every((name) => !rowWithExample(readme, `[${name}](examples/${name}/)`)));
-});
-
-test('every public example links its source and has PNG and SVG exports at most 760 px wide', () => {
-  const index = readText(join(examplesDirectory, 'README.md'));
-  for (const name of exampleNames) {
-    const row = rowWithExample(index, `[${name}](${name}/)`);
-    const relative = `${name}/${name}`;
-    const base = join(examplesDirectory, relative);
+  for (const { name } of folders) {
+    const projectDir = join(examples, name);
+    const sourcePath = join(projectDir, name);
+    const linkPath = `${name}/${name}`;
+    const row = rows.find((cells) => cells[1] === `[${name}](${name}/)`);
     assert.ok(row, `Missing gallery row for ${name}`);
-    assert.ok(row[0].includes(`${relative}.png`));
-    const pele = existsSync(`${base}.mmd`);
-    assert.equal(row[4], pele ? `[Pele](${relative}.mmd)` : `[Excalidraw](${relative}.excalidraw)`);
-    assert.equal(row[5], `[SVG](${relative}.svg)`);
-    const png = readFileSync(`${base}.png`);
-    const svg = readText(`${base}.svg`);
-    const svgWidth = Number(svg.match(/^<svg\b[^>]*\swidth="([\d.]+)"/)?.[1]);
+
+    const mermaidPath = `${sourcePath}.mmd`;
+    const scenePath = `${sourcePath}.excalidraw`;
+    const usesPele = existsSync(mermaidPath);
+    assert.notEqual(usesPele, existsSync(scenePath), `${name} needs exactly one editable source`);
+    assert.equal(row[4], usesPele ? `[Pele](${linkPath}.mmd)` : `[Excalidraw](${linkPath}.excalidraw)`);
+    assert.ok(row[0].includes(`](${linkPath}.png)`), `Missing PNG preview for ${name}`);
+    assert.equal(row[5], `[SVG](${linkPath}.svg)`);
+
+    const png = readFileSync(`${sourcePath}.png`);
+    const svg = readFileSync(`${sourcePath}.svg`, 'utf8');
     assert.equal(png.toString('ascii', 12, 16), 'IHDR', `${name} PNG header`);
+    const svgWidth = Number(svg.match(/^<svg\b[^>]*\swidth="([\d.]+)"/)?.[1]);
     for (const [format, width] of [['PNG', png.readUInt32BE(16)], ['SVG', svgWidth]]) {
       assert.ok(width > 0 && width <= 760, `${name} ${format} is ${width} px wide`);
     }
-  }
-});
 
-test('the moved scenes remain guide references, and the card payment example uses Pele', () => {
-  for (const name of ['oauth-pkce', 'order-lifecycle', 'online-shop-data-model', 'online-shop-reduced', 'ci-cd-pipeline', 'card-payment']) {
-    assert.ok(existsSync(join(referencesDirectory, name, `${name}.excalidraw`)), `Missing reference scene ${name}`);
-    assert.ok(!existsSync(join(examplesDirectory, name, `${name}.excalidraw`)), `Unexpected Excalidraw scene in the gallery: ${name}`);
+    if (usesPele) {
+      resolvePeleTheme({ projectDir });
+      parse(readFileSync(mermaidPath, 'utf8'));
+      assert.match(svg, /^<svg\b[^>]*\sclass="pele[\s"]/, `${name} SVG is missing the Pele class`);
+    } else {
+      const scene = readExcalidraw(scenePath);
+      const design = resolveDesign({ projectDir });
+      assert.deepEqual(validateDocument(scene, design), [], `${name} has validation problems`);
+      assert.deepEqual(restyleDocument(scene, design).document, scene, `${name} changes when restyled`);
+    }
   }
-  assert.ok(existsSync(join(examplesDirectory, 'card-payment', 'card-payment.mmd')));
-});
-
-test('the PKCE example and the Excalidraw reference link to each other', () => {
-  const pele = readText(join(examplesDirectory, 'pkce-sequence', 'README.md'));
-  const scene = readText(join(referencesDirectory, 'oauth-pkce', 'README.md'));
-  assert.ok(pele.includes('](../../docs/excalidraw-references/oauth-pkce/)'));
-  assert.ok(scene.includes('](../../../examples/pkce-sequence/)'));
 });
 
 test('the gallery and reference pages link to existing local files', () => {
   const pages = [
-    root, examplesDirectory, referencesDirectory,
-    join(referencesDirectory, 'oauth-pkce'),
-    join(examplesDirectory, 'pkce-sequence'),
-    join(examplesDirectory, 'card-payment'),
+    root, examples, references, join(references, 'oauth-pkce'),
+    ...folders.map(({ name }) => join(examples, name)).filter((path) => existsSync(join(path, 'README.md'))),
   ];
   for (const directory of pages) {
-    const markdown = readText(join(directory, 'README.md'));
+    const page = join(directory, 'README.md');
+    const markdown = readFileSync(page, 'utf8');
     for (const [, target] of markdown.matchAll(/\]\((?!https?:|#)([^)#]+)\)/g)) {
-      assert.ok(existsSync(join(directory, target)), `Broken link to ${target}`);
+      assert.ok(existsSync(join(directory, target)), `${relative(root, page)} links to missing ${target}`);
     }
-  }
-});
-
-test('no guide makes opening its example mandatory', () => {
-  for (const name of guideNames) {
-    const guide = readText(join(skillDirectory, 'references', name));
-    assert.doesNotMatch(guide, /open its PNG before drawing/i, `${name} mandates opening the example`);
-  }
-});
-
-test('SKILL.md says that restyling sets the canvas background', () => {
-  assert.match(readText(join(skillDirectory, 'SKILL.md')), /canvas background/i);
-});
-
-test('the README names the base style, the complete overrides and the partial override, with links', () => {
-  const readme = readText(join(root, 'README.md'));
-
-  for (const name of ['concept-rag', 'web-app-architecture']) {
-    assert.match(readme, new RegExp(`complete override[^\\n]*\\(examples/${name}/DESIGN\\.md\\)`, 'i'), name);
-  }
-  assert.match(readme, /partial override[^\n]*\(docs\/excalidraw-references\/ci-cd-pipeline\/DESIGN\.md\)/i);
-  assert.match(readme, /base style[^\n]*\(docs\/excalidraw-references\/oauth-pkce\/\)/i);
-});
-
-test('SKILL.md makes the example optional, mentions --design in the steps and describes the merge', () => {
-  const skill = readText(join(skillDirectory, 'SKILL.md'));
-  const workflow = skill.slice(skill.search(/^## Excalidraw$/m), skill.search(/^## Diagram types$/m));
-
-  assert.doesNotMatch(workflow, /Done when you have read the whole guide and opened its example/);
-  assert.match(workflow, /example[^\n]*optional|optional[^\n]*example/i);
-  assert.match(workflow, /--design/);
-  assert.doesNotMatch(skill, /the first that exists/);
-  assert.match(skill, /token by token/);
-});
-
-test('the skill folder carries no examples', () => {
-  assert.equal(existsSync(join(skillDirectory, 'examples')), false);
-});
-
-test('guides link to the examples in the repository, not to a path inside the skill', () => {
-  for (const name of guideNames) {
-    const guide = readText(join(skillDirectory, 'references', name));
-    assert.doesNotMatch(guide, /\]\(\.\.\/examples\//, `${name} links to skill/examples`);
   }
 });

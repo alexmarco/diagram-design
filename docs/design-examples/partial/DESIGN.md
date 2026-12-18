@@ -38,7 +38,7 @@ colors:
 
 # Corporate Grey
 
-A partial override of the base design: it redefines the color values and the font family, and inherits every role and diagram token from the base. The palette is grey with one teal accent, which marks the successful end. Errors stay red.
+This file overrides the base colors and font family and inherits the roles and remaining diagram settings. The palette is grey with one teal accent, which marks the successful end. Errors stay red.
 
 ## Diagrams
 
