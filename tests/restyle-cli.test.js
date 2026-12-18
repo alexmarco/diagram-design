@@ -77,7 +77,7 @@ for (const profile of designProfiles) {
     ];
 
     for (const { name, strokes } of examples) {
-      const source = new URL(`../examples/${name}/${name}.excalidraw`, import.meta.url);
+      const source = new URL(`../docs/excalidraw-references/${name}/${name}.excalidraw`, import.meta.url);
       const path = writeFile(join(dir, `${name}.excalidraw`), readFileSync(source, 'utf8'));
       const result = runCli([path, '--design', designPath], dir);
       assert.equal(result.status, 0, result.stderr);

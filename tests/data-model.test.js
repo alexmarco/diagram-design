@@ -58,7 +58,7 @@ test('SKILL.md lists the data model guide, which has its sections and checklists
   for (const heading of ['Workflow', 'Layout', 'Keys', 'Relationships', 'Communication checklist', 'Visual checklist']) {
     assert.match(guide, new RegExp(`^## ${heading}$`, 'm'), `missing the ${heading} section`);
   }
-  assert.match(guide, /examples\/online-shop-data-model/);
+  assert.match(guide, /docs\/excalidraw-references\/online-shop-data-model/);
   assert.match(guide, /validate\.js/);
   assert.match(guide, /cardinalit/i);
 });

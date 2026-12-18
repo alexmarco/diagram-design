@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const skillDirectory = join(root, 'skills', 'diagram-design');
 const examplesDirectory = join(root, 'examples');
+const referencesDirectory = join(root, 'docs', 'excalidraw-references');
 const NOT_GUIDES = ['README.md', 'element-templates.md', 'json-schema.md'];
 
 const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
@@ -55,51 +56,55 @@ test('every example folder is listed in the examples index', () => {
   }
 });
 
-test('every example folder is in the README gallery with its image, type and style', () => {
+test('the root README links to the single gallery', () => {
   const readme = readText(join(root, 'README.md'));
-  const index = readText(join(examplesDirectory, 'README.md'));
+  assert.match(readme, /\]\(examples\/README\.md\)/);
+  assert.ok(exampleNames.every((name) => !rowWithExample(readme, `[${name}](examples/${name}/)`)));
+});
 
+test('every public example links its source and has PNG and SVG exports at most 760 px wide', () => {
+  const index = readText(join(examplesDirectory, 'README.md'));
   for (const name of exampleNames) {
-    const row = rowWithExample(readme, `[${name}](examples/${name}/)`);
-    assert.ok(row, `the README gallery does not list ${name}`);
-    assert.ok(row[0].includes(`examples/${name}/${name}.png`), `${name}: the gallery row has no image`);
-    const indexRow = rowWithExample(index, `[${name}](${name}/)`);
-    assert.deepEqual(row.slice(2, 4), indexRow.slice(2, 4), `${name}: the gallery type or style differs from the index`);
-    const pele = existsSync(join(examplesDirectory, name, `${name}.mmd`));
-    for (const [cells, prefix] of [[row, 'examples/'], [indexRow, '']]) {
-      const base = `${prefix}${name}/${name}`;
-      assert.equal(cells[4], pele ? `[Pele](${base}.mmd)` : `[Excalidraw](${base}.excalidraw)`);
-      assert.equal(cells[5], `[SVG](${base}.svg)`);
+    const row = rowWithExample(index, `[${name}](${name}/)`);
+    const relative = `${name}/${name}`;
+    const base = join(examplesDirectory, relative);
+    assert.ok(row, `Missing gallery row for ${name}`);
+    assert.ok(row[0].includes(`${relative}.png`));
+    const pele = existsSync(`${base}.mmd`);
+    assert.equal(row[4], pele ? `[Pele](${relative}.mmd)` : `[Excalidraw](${relative}.excalidraw)`);
+    assert.equal(row[5], `[SVG](${relative}.svg)`);
+    const png = readFileSync(`${base}.png`);
+    const svg = readText(`${base}.svg`);
+    const svgWidth = Number(svg.match(/^<svg\b[^>]*\swidth="([\d.]+)"/)?.[1]);
+    assert.equal(png.toString('ascii', 12, 16), 'IHDR', `${name} PNG header`);
+    for (const [format, width] of [['PNG', png.readUInt32BE(16)], ['SVG', svgWidth]]) {
+      assert.ok(width > 0 && width <= 760, `${name} ${format} is ${width} px wide`);
     }
   }
 });
 
-test('both galleries recommend the Pele PKCE example and keep the Excalidraw scene as a guide reference', () => {
-  for (const [directory, prefix] of [[root, 'examples/'], [examplesDirectory, '']]) {
-    const markdown = readText(join(directory, 'README.md'));
-    const start = markdown.indexOf('Recommended examples');
-    const split = markdown.indexOf('Excalidraw guide references', start);
-    assert.ok(start >= 0 && split > start, 'The gallery must distinguish the two sections');
-    const recommended = markdown.slice(start, split);
-    const references = markdown.slice(split);
-    const pele = `[pkce-sequence](${prefix}pkce-sequence/)`;
-    const excalidraw = `[oauth-pkce](${prefix}oauth-pkce/)`;
-    assert.ok(rowWithExample(recommended, pele));
-    assert.ok(rowWithExample(references, excalidraw));
-    assert.equal(rowWithExample(recommended, excalidraw), undefined);
-    assert.equal(rowWithExample(references, pele), undefined);
+test('the moved scenes remain guide references, and the card payment example uses Pele', () => {
+  for (const name of ['oauth-pkce', 'order-lifecycle', 'online-shop-data-model', 'online-shop-reduced', 'ci-cd-pipeline', 'card-payment']) {
+    assert.ok(existsSync(join(referencesDirectory, name, `${name}.excalidraw`)), `Missing reference scene ${name}`);
+    assert.ok(!existsSync(join(examplesDirectory, name, `${name}.excalidraw`)), `Unexpected Excalidraw scene in the gallery: ${name}`);
   }
+  assert.ok(existsSync(join(examplesDirectory, 'card-payment', 'card-payment.mmd')));
 });
 
-test('the two PKCE example pages link to each other', () => {
-  for (const [name, other] of [['oauth-pkce', 'pkce-sequence'], ['pkce-sequence', 'oauth-pkce']]) {
-    const markdown = readText(join(examplesDirectory, name, 'README.md'));
-    assert.ok(markdown.includes(`](../${other}/)`), `${name} must link to ${other}`);
-  }
+test('the PKCE example and the Excalidraw reference link to each other', () => {
+  const pele = readText(join(examplesDirectory, 'pkce-sequence', 'README.md'));
+  const scene = readText(join(referencesDirectory, 'oauth-pkce', 'README.md'));
+  assert.ok(pele.includes('](../../docs/excalidraw-references/oauth-pkce/)'));
+  assert.ok(scene.includes('](../../../examples/pkce-sequence/)'));
 });
 
-test('both galleries and the PKCE example pages link to existing local files', () => {
-  const pages = [root, examplesDirectory, join(examplesDirectory, 'oauth-pkce'), join(examplesDirectory, 'pkce-sequence')];
+test('the gallery and reference pages link to existing local files', () => {
+  const pages = [
+    root, examplesDirectory, referencesDirectory,
+    join(referencesDirectory, 'oauth-pkce'),
+    join(examplesDirectory, 'pkce-sequence'),
+    join(examplesDirectory, 'card-payment'),
+  ];
   for (const directory of pages) {
     const markdown = readText(join(directory, 'README.md'));
     for (const [, target] of markdown.matchAll(/\]\((?!https?:|#)([^)#]+)\)/g)) {
@@ -125,8 +130,8 @@ test('the README names the base style, the complete overrides and the partial ov
   for (const name of ['concept-rag', 'web-app-architecture']) {
     assert.match(readme, new RegExp(`complete override[^\\n]*\\(examples/${name}/DESIGN\\.md\\)`, 'i'), name);
   }
-  assert.match(readme, /partial override[^\n]*\(examples\/ci-cd-pipeline\/DESIGN\.md\)/i);
-  assert.match(readme, /base style[^\n]*\(examples\/oauth-pkce\/\)/i);
+  assert.match(readme, /partial override[^\n]*\(docs\/excalidraw-references\/ci-cd-pipeline\/DESIGN\.md\)/i);
+  assert.match(readme, /base style[^\n]*\(docs\/excalidraw-references\/oauth-pkce\/\)/i);
 });
 
 test('SKILL.md makes the example optional, mentions --design in the steps and describes the merge', () => {

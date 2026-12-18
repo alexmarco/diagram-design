@@ -55,7 +55,6 @@ node <skill>/references/render_excalidraw.js diagrams/login.excalidraw
   `DESIGN.md` (or `docs/DESIGN.md`) next to the diagram, and the base design in
   [`skills/diagram-design/DESIGN.md`](skills/diagram-design/DESIGN.md) always applies underneath, so the file
   only overrides the tokens it defines.
-- The example gallery is below; the full index is in [`examples/README.md`](examples/README.md).
 
 ## Visual styles
 
@@ -91,55 +90,7 @@ The profile sets the appearance of each role. Plan phase bands, spacing and icon
 
 ## Examples gallery
 
-Each folder contains one editable source, its SVG and PNG exports, and an optional DESIGN.md.
-
-| When does the app get a response? | Where does the queue live? |
-| --- | --- |
-| [![Pele sequence](examples/thumbnail-sequence/thumbnail-sequence.png)](examples/thumbnail-sequence/) | [![Excalidraw architecture](examples/thumbnail-architecture/thumbnail-architecture.png)](examples/thumbnail-architecture/) |
-| Pele follows one successful upload through completion. | Excalidraw shows how the API and worker share a store. |
-
-Both views use Technical Minimal and the same [sample application](docs/evaluations/diagram-skill/fixtures/architecture-source/README.md). The [before and after comparison](examples/thumbnail-comparison/) illustrates another design where the API returns a job ID.
-
-Compare the same incident response decision in [Technical Minimal](docs/evaluations/diagram-skill/style-profile-validation/second-delivery/technical-minimal/incident-mitigate.png), [Blueprint](docs/evaluations/diagram-skill/style-profile-validation/second-delivery/blueprint/incident-mitigate.png), [Infographic](examples/incident-mitigation/incident-mitigation.png) and [Whiteboard](docs/evaluations/diagram-skill/style-profile-validation/second-delivery/whiteboard/incident-mitigate.png).
-
-
-<details>
-<summary>Recommended examples and editable sources</summary>
-
-These examples follow the skill's engine selection. Use Pele for standard notation. Use Excalidraw when the layout, boundaries or annotations carry meaning. Start with the [PKCE approval sequence in Pele](examples/pkce-sequence/). The [detailed Excalidraw scene](examples/oauth-pkce/) illustrates participant groups, annotations and alternate paths.
-
-| Preview | Example | Diagram type | Style | Editable source | SVG |
-| --- | --- | --- | --- | --- | --- |
-| [![A queued thumbnail job](examples/thumbnail-sequence/thumbnail-sequence.png)](examples/thumbnail-sequence/) | [thumbnail-sequence](examples/thumbnail-sequence/) | Sequence | Technical Minimal | [Pele](examples/thumbnail-sequence/thumbnail-sequence.mmd) | [SVG](examples/thumbnail-sequence/thumbnail-sequence.svg) |
-| [![Shared storage for thumbnail jobs](examples/thumbnail-architecture/thumbnail-architecture.png)](examples/thumbnail-architecture/) | [thumbnail-architecture](examples/thumbnail-architecture/) | Architecture | Technical Minimal | [Excalidraw](examples/thumbnail-architecture/thumbnail-architecture.excalidraw) | [SVG](examples/thumbnail-architecture/thumbnail-architecture.svg) |
-| [![When can the client continue?](examples/thumbnail-comparison/thumbnail-comparison.png)](examples/thumbnail-comparison/) | [thumbnail-comparison](examples/thumbnail-comparison/) | Comparison | Technical Minimal | [Excalidraw](examples/thumbnail-comparison/thumbnail-comparison.excalidraw) | [SVG](examples/thumbnail-comparison/thumbnail-comparison.svg) |
-| [![Thumbnail service architecture with Lucide icons](examples/thumbnail-service-lucide/thumbnail-service-lucide.png)](examples/thumbnail-service-lucide/) | [thumbnail-service-lucide](examples/thumbnail-service-lucide/) | Architecture with icons | Infographic | [Excalidraw](examples/thumbnail-service-lucide/thumbnail-service-lucide.excalidraw) | [SVG](examples/thumbnail-service-lucide/thumbnail-service-lucide.svg) |
-| [![Authorization with PKCE](examples/pkce-sequence/pkce-sequence.png)](examples/pkce-sequence/) | [pkce-sequence](examples/pkce-sequence/) | Sequence | Technical Minimal | [Pele](examples/pkce-sequence/pkce-sequence.mmd) | [SVG](examples/pkce-sequence/pkce-sequence.svg) |
-| [![Fulfillment and cancellation](examples/order-states/order-states.png)](examples/order-states/) | [order-states](examples/order-states/) | State | Technical Minimal | [Pele](examples/order-states/order-states.mmd) | [SVG](examples/order-states/order-states.svg) |
-| [![Returns for individual copies](examples/library-loans/library-loans.png)](examples/library-loans/) | [library-loans](examples/library-loans/) | Data model | Blueprint | [Pele](examples/library-loans/library-loans.mmd) | [SVG](examples/library-loans/library-loans.svg) |
-| [![Deployment gates](examples/release-flow/release-flow.png)](examples/release-flow/) | [release-flow](examples/release-flow/) | Decision flow | Technical Minimal | [Pele](examples/release-flow/release-flow.mmd) | [SVG](examples/release-flow/release-flow.svg) |
-| [![Web application architecture](examples/web-app-architecture/web-app-architecture.png)](examples/web-app-architecture/) | [web-app-architecture](examples/web-app-architecture/) | Architecture | Blueprint (full restyle) | [Excalidraw](examples/web-app-architecture/web-app-architecture.excalidraw) | [SVG](examples/web-app-architecture/web-app-architecture.svg) |
-| [![RAG concept diagram](examples/concept-rag/concept-rag.png)](examples/concept-rag/) | [concept-rag](examples/concept-rag/) | Concept | Whiteboard (full restyle) | [Excalidraw](examples/concept-rag/concept-rag.excalidraw) | [SVG](examples/concept-rag/concept-rag.svg) |
-| [![Rollback or alternative mitigation](examples/incident-mitigation/incident-mitigation.png)](examples/incident-mitigation/) | [incident-mitigation](examples/incident-mitigation/) | Decision flow | Infographic | [Excalidraw](examples/incident-mitigation/incident-mitigation.excalidraw) | [SVG](examples/incident-mitigation/incident-mitigation.svg) |
-
-</details>
-
-<details>
-<summary>Excalidraw guide references</summary>
-
-Use these scenes alongside the Excalidraw guides when editing existing diagrams or controlling placement. They also show variations such as the full and reduced shop data models.
-
-| Preview | Example | Diagram type | Style | Editable source | SVG |
-| --- | --- | --- | --- | --- | --- |
-| [![OAuth 2.0 with PKCE](examples/oauth-pkce/oauth-pkce.png)](examples/oauth-pkce/) | [oauth-pkce](examples/oauth-pkce/) | Sequence | Base | [Excalidraw](examples/oauth-pkce/oauth-pkce.excalidraw) | [SVG](examples/oauth-pkce/oauth-pkce.svg) |
-| [![Card payment with webhook and 3-D Secure](examples/card-payment/card-payment.png)](examples/card-payment/) | [card-payment](examples/card-payment/) | Sequence | Base | [Excalidraw](examples/card-payment/card-payment.excalidraw) | [SVG](examples/card-payment/card-payment.svg) |
-| [![Online order life cycle](examples/order-lifecycle/order-lifecycle.png)](examples/order-lifecycle/) | [order-lifecycle](examples/order-lifecycle/) | State | Base | [Excalidraw](examples/order-lifecycle/order-lifecycle.excalidraw) | [SVG](examples/order-lifecycle/order-lifecycle.svg) |
-| [![Online shop data model](examples/online-shop-data-model/online-shop-data-model.png)](examples/online-shop-data-model/) | [online-shop-data-model](examples/online-shop-data-model/) | Data model | Base | [Excalidraw](examples/online-shop-data-model/online-shop-data-model.excalidraw) | [SVG](examples/online-shop-data-model/online-shop-data-model.svg) |
-| [![Online shop data model (reduced)](examples/online-shop-reduced/online-shop-reduced.png)](examples/online-shop-reduced/) | [online-shop-reduced](examples/online-shop-reduced/) | Data model | Base | [Excalidraw](examples/online-shop-reduced/online-shop-reduced.excalidraw) | [SVG](examples/online-shop-reduced/online-shop-reduced.svg) |
-| [![CI/CD pipeline](examples/ci-cd-pipeline/ci-cd-pipeline.png)](examples/ci-cd-pipeline/) | [ci-cd-pipeline](examples/ci-cd-pipeline/) | Decision flow | Corporate grey (partial: colors and font) | [Excalidraw](examples/ci-cd-pipeline/ci-cd-pipeline.excalidraw) | [SVG](examples/ci-cd-pipeline/ci-cd-pipeline.svg) |
-| [![Web application architecture with icons](examples/web-app-icons/web-app-icons.png)](examples/web-app-icons/) | [web-app-icons](examples/web-app-icons/) | Architecture with icons | Base | [Excalidraw](examples/web-app-icons/web-app-icons.excalidraw) | [SVG](examples/web-app-icons/web-app-icons.svg) |
-
-</details>
+Browse the [example gallery](examples/README.md) for editable sources and exports. The [Excalidraw guide references](docs/excalidraw-references/README.md) support the drawing guides and regression tests.
 
 ### How a project style overrides the base
 
@@ -147,11 +98,11 @@ The base design in [`skills/diagram-design/DESIGN.md`](skills/diagram-design/DES
 `DESIGN.md` in the example folder (or the one passed with `--design`) overrides it token by token, so it only needs to
 define what changes. The diagram file does not change: restyling it recolors every element through its role.
 
-- Base style, no `DESIGN.md`: [oauth-pkce](examples/oauth-pkce/), [card-payment](examples/card-payment/),
-  [order-lifecycle](examples/order-lifecycle/), [online-shop-data-model](examples/online-shop-data-model/) and
-  [online-shop-reduced](examples/online-shop-reduced/) and [web-app-icons](examples/web-app-icons/).
+- Base style, no `DESIGN.md`: [oauth-pkce](docs/excalidraw-references/oauth-pkce/), [card-payment](docs/excalidraw-references/card-payment/),
+  [order-lifecycle](docs/excalidraw-references/order-lifecycle/), [online-shop-data-model](docs/excalidraw-references/online-shop-data-model/) and
+  [online-shop-reduced](docs/excalidraw-references/online-shop-reduced/) and [web-app-icons](examples/web-app-icons/).
 - Complete override, which replaces the palette, font, corner radius, roughness and canvas background (roles it does not redefine come from the base): [concept-rag](examples/concept-rag/DESIGN.md) (whiteboard) and [web-app-architecture](examples/web-app-architecture/DESIGN.md) (blueprint).
-- Partial override, which changes only the colors and the font and inherits everything else: [ci-cd-pipeline](examples/ci-cd-pipeline/DESIGN.md) (corporate grey).
+- Partial override, which changes only the colors and the font and inherits everything else: [ci-cd-pipeline](docs/excalidraw-references/ci-cd-pipeline/DESIGN.md) (corporate grey).
 
 ## Install the skill
 

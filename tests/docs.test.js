@@ -23,7 +23,7 @@ test('README.md documents usage and the manual skill install', () => {
   assert.match(readme, /^## Usage$/m);
   assert.match(readme, /validate\.js/);
   assert.doesNotMatch(readme, /generate_sequence/);
-  assert.match(readme, /examples\/oauth-pkce/);
+  assert.match(readme, /docs\/excalidraw-references\/oauth-pkce/);
   assert.match(readme, /render_excalidraw\.js/);
   assert.match(readme, /restyle\.js/);
   assert.match(readme, /^## Install the skill manually$/m);

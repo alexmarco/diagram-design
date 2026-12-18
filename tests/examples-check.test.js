@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { checkExamples } from '../skills/diagram-design/scripts/check_examples.js';
 
 const EXAMPLES_DIR = fileURLToPath(new URL('../examples', import.meta.url));
-const OAUTH_DIR = join(EXAMPLES_DIR, 'oauth-pkce');
+const OAUTH_DIR = fileURLToPath(new URL('../docs/excalidraw-references/oauth-pkce/', import.meta.url));
 const INDEX_WITH_OAUTH = '| [oauth-pkce](oauth-pkce/) | Sequence | Base |\n';
 
 // A copy of the OAuth example in a temporary examples folder, with an index that lists it.

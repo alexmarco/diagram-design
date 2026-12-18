@@ -122,7 +122,7 @@ test('the sequence guide teaches drawing the file directly, with layout and fram
   assert.match(guide, /^## Frames$/m);
   assert.match(guide, /validate\.js/);
   assert.match(guide, /padding/);
-  assert.match(guide, /examples\/oauth-pkce/);
+  assert.match(guide, /docs\/excalidraw-references\/oauth-pkce/);
   assert.doesNotMatch(guide, /generate_sequence/);
 });
 
@@ -153,7 +153,7 @@ test('the sequence guide has placement rules for asynchronous messages and loop 
 
   assert.match(guide, /^## Asynchronous messages$/m);
   assert.match(guide, /^## Loop frames$/m);
-  assert.match(guide, /examples\/card-payment/);
+  assert.match(guide, /docs\/excalidraw-references\/card-payment/);
 });
 
 test('the sequence guide has a visual checklist with the required items', () => {
@@ -193,7 +193,7 @@ test('SKILL.md lists the state guide, which exists and teaches its example', () 
   const guide = readText(join(skillDirectory, 'references', 'state.md'));
 
   assert.match(skill, /\]\(references\/state\.md\)/);
-  assert.match(guide, /examples\/order-lifecycle/);
+  assert.match(guide, /docs\/excalidraw-references\/order-lifecycle/);
   for (const heading of ['Workflow', 'Layout', 'Communication checklist', 'Visual checklist']) {
     assert.match(guide, new RegExp(`^## ${heading}$`, 'm'), `state guide misses ${heading}`);
   }
@@ -207,7 +207,7 @@ test('SKILL.md lists the flow guide and the guide covers direction, labels, merg
   const guide = readText(join(skillDirectory, 'references', 'flow.md'));
 
   assert.match(skill, /\]\(references\/flow\.md\)/);
-  assert.match(guide, /examples\/ci-cd-pipeline/);
+  assert.match(guide, /docs\/excalidraw-references\/ci-cd-pipeline/);
   for (const heading of [/^## Layout$/m, /^## Decisions$/m, /^## Merging paths$/m, /^## Error paths$/m]) {
     assert.match(guide, heading);
   }
