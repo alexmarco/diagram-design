@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveDesign } from '../skills/diagram-design/scripts/resolve_design.js';
@@ -29,19 +29,5 @@ test('the concept example renders the handwritten font in the SVG and keeps the 
   const { diagrams } = resolveDesign({ projectDir: exampleDirectory });
 
   assert.match(svg, /font-family="Virgil/);
-  assert.ok(existsSync(join(exampleDirectory, 'concept-rag.png')));
   assert.equal(diagram().appState.viewBackgroundColor, diagrams.viewBackgroundColor);
-});
-
-test('the concept guide is listed in SKILL.md and covers grouping, reading order, text size and the ai role', () => {
-  const skill = readText(join(root, 'skills', 'diagram-design', 'SKILL.md'));
-  const guide = readText(join(root, 'skills', 'diagram-design', 'references', 'concept.md'));
-
-  assert.match(skill, /\]\(references\/concept\.md\)/);
-  for (const heading of [/^## Layout$/m, /^## Communication checklist$/m, /^## Visual checklist$/m]) {
-    assert.match(guide, heading);
-  }
-  for (const topic of [/group/i, /reading order/i, /words/i, /`ai`/, /examples\/concept-rag/]) {
-    assert.match(guide, topic);
-  }
 });

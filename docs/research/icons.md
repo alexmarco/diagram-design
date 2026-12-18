@@ -1,6 +1,6 @@
 # Icons as embedded SVG images, fetched on demand
 
-Spike for [issue #26](https://github.com/alexmarco/excalidraw-design-diagrams/issues/26). Question: can the skill offer icon sets (Lucide, brand and system marks, AWS architecture icons) without carrying them in the repo?
+Spike for [issue #26](https://github.com/alexmarco/diagram-design/issues/26). Question: can the skill offer icon sets (Lucide, brand and system marks, AWS architecture icons) without carrying them in the repo?
 
 Date of the research: 2026-10-21. Terms and URLs below were checked on that date.
 

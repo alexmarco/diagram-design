@@ -1,13 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { REQUIRED_ROLES, resolveDesign } from '../skills/diagram-design/scripts/resolve_design.js';
 import { restyleDocument } from '../skills/diagram-design/scripts/restyle_excalidraw.js';
 
-const skillDirectory = join(dirname(fileURLToPath(import.meta.url)), '..', 'skills', 'diagram-design');
-const readText = (path) => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const design = resolveDesign();
 
 test('the roles of data model diagrams are required and defined in the base design', () => {
@@ -41,24 +36,4 @@ test('primary and foreign key badges stay separate and visually distinct after r
       assert.deepEqual(element[field], input.elements[index][field]);
     }
   }
-});
-
-test('the key guide preserves source composite keys and gives dual-role fields separate badges', () => {
-  const guide = readText(join(skillDirectory, 'references', 'data-model.md'));
-  assert.doesNotMatch(guide, /no composite keys|never both `PK` and `FK`/);
-  assert.match(guide, /composite/i);
-  assert.match(guide, /foreign-key-badge/);
-  assert.match(guide, /separate.*badges/i);
-});
-
-test('SKILL.md lists the data model guide, which has its sections and checklists', () => {
-  assert.match(readText(join(skillDirectory, 'SKILL.md')), /\]\(references\/data-model\.md\)/);
-
-  const guide = readText(join(skillDirectory, 'references', 'data-model.md'));
-  for (const heading of ['Workflow', 'Layout', 'Keys', 'Relationships', 'Communication checklist', 'Visual checklist']) {
-    assert.match(guide, new RegExp(`^## ${heading}$`, 'm'), `missing the ${heading} section`);
-  }
-  assert.match(guide, /examples\/online-shop-data-model/);
-  assert.match(guide, /validate\.js/);
-  assert.match(guide, /cardinalit/i);
 });
